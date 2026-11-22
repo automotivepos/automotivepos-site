@@ -134,7 +134,12 @@ footer a{color:var(--muted)}
 .hero .help{color:#8fa5b4}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#4cc38a}}
 .usd{display:block;font-size:14px;font-weight:600;color:var(--mute,#64708a);margin-top:2px}
+.vidbox{margin:0;border-radius:12px;overflow:hidden;background:#0a121b;box-shadow:0 20px 50px rgba(0,0,0,.4);aspect-ratio:16/9}.vidbox video{display:block;width:100%;height:100%;object-fit:cover}.vidbox figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.shotgrid{display:grid;grid-template-columns:1.78fr 1fr;gap:20px;align-items:start}.shot{margin:0;background:var(--navy);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.shot picture,.shot img{display:block;width:100%}.shot img{height:auto;object-fit:cover}.shot.wide img{aspect-ratio:16/9}.shot:not(.wide) img{aspect-ratio:1/1}
+.shot figcaption{background:var(--surface);color:var(--muted);padding:12px 16px;font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:800px){.shotgrid{grid-template-columns:1fr}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"AutoParts POS on laptop, phone and tablet","description":"A 3D animation of AutoParts POS billing and stock software for auto parts shops, running on a laptop, a phone and a tablet.","thumbnailUrl":"https://automotivepos.online/media/hero-3d-poster.webp","contentUrl":"https://automotivepos.online/media/hero-3d.mp4","uploadDate":"2026-11-21","duration":"PT12S"}</script>
 </head>
 <body>
 <header id="top"><div class="wrap">
@@ -152,18 +157,19 @@ footer a{color:var(--muted)}
 <div class="btns"><a class="btn hot" href="https://automotivepos.github.io/autoparts-pos/trial/" target="_blank" rel="noopener">Try free trial</a><a class="btn web" href="#download">Download the software</a><a class="btn alt" href="#pricing">See pricing</a></div>
 <div class="fine">Free trial in your browser: 7 days, up to 50 parts, no password. The Windows PC, Android and full web versions need a subscription.</div>
 </div>
-<div class="screen" aria-label="Example of the billing screen">
-<div class="top"><b></b><b></b><b></b></div>
-<div class="body">
-<div class="bar">Search: brake pad corolla 2018</div>
-<div class="row"><span>Brake pad set, front</span><span class="ok">12 in stock</span><span>$ 48.00</span></div>
-<div class="row"><span>Oil filter</span><span class="ok">40 in stock</span><span>$ 9.50</span></div>
-<div class="row"><span>Spark plug (set of 4)</span><span class="low">3 left</span><span>$ 32.00</span></div>
-<div class="tot"><span>Total</span><span>$ 89.50</span></div>
-</div></div>
+<figure class="vidbox"><video id="herovid" autoplay muted loop playsinline preload="metadata" poster="media/hero-3d-poster.webp" width="1280" height="720" aria-label="3D animation of AutoParts POS running on a laptop, phone and tablet, surrounded by car parts"><source src="media/hero-3d.mp4" type="video/mp4"></video><figcaption>AutoParts POS on PC, phone and tablet</figcaption></figure>
 </div></section>
 
 <div class="strip"><div class="wrap"><span>Free 7-day web trial</span><span>PC, mobile and web</span><span>Google Drive sync</span><span>Support on WhatsApp</span></div></div>
+
+<section id="showcase"><div class="wrap">
+<h2>One system on every screen</h2>
+<p class="sub">The same bills, stock and customer accounts on your counter PC, your phone and your tablet.</p>
+<div class="shotgrid">
+<figure class="shot wide"><picture><source type="image/webp" srcset="media/devices-phone-tablet-laptop.webp"><img src="media/devices-phone-tablet-laptop.jpg" alt="AutoParts POS billing screen on a laptop, a phone and a tablet, with 3D car parts floating around them" width="1600" height="900" loading="lazy" decoding="async"></picture><figcaption>Use it on a PC, a phone or a tablet</figcaption></figure>
+<figure class="shot"><picture><source type="image/webp" srcset="media/phone-app-closeup.webp"><img src="media/phone-app-closeup.jpg" alt="Close-up of the AutoParts POS phone app showing parts search, prices, stock and the sale total" width="1000" height="1000" loading="lazy" decoding="async"></picture><figcaption>Search parts, see stock and prices, bill in seconds</figcaption></figure>
+</div>
+</div></section>
 
 <section id="parts" class="alt-bg"><div class="wrap">
 <h2>From brake pads to batteries</h2>
@@ -279,5 +285,6 @@ document.querySelectorAll(".dlbtn").forEach(function(b){
   });
 });
 </script>
+<script>(function(){var v=document.getElementById("herovid");if(!v)return;try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true}else{var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}}catch(e){}})();</script>
 </body>
 </html>
