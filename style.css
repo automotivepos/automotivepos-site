@@ -3,6 +3,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1018;--surface:#121a27;--ink:#eef2f8;--muted:#9aa8bb;--line:#233046;--accent:#8e83ff;--accent-soft:#1d1a3d;--shadow:none}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
 img{max-width:100%;height:auto;display:block}a{color:inherit}
 h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -22,7 +23,7 @@ nav.main a:not(.btn):hover{color:var(--ink);background:var(--accent-soft)}
 .btn small{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:-2px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .menu{display:none}
-.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(91,75,219,.45),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(217,240,74,.16),transparent 60%),var(--navy);color:#eef2f8;padding:76px 0 0;overflow:hidden}
+.hero{padding-bottom:60px!important;background:radial-gradient(900px 500px at 85% -10%,rgba(91,75,219,.45),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(217,240,74,.16),transparent 60%),var(--navy);color:#eef2f8;padding:76px 0 0;overflow:hidden}
 .hero .wrap{text-align:center}
 .pill{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:999px;background:rgba(217,240,74,.14);color:var(--lime);font-weight:700;font-size:14px;border:1px solid rgba(217,240,74,.3)}
 .hero h1{font-size:clamp(38px,6.2vw,76px);font-weight:800;margin:22px auto 0;max-width:15ch}
@@ -32,10 +33,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .hero .btn.ghost{color:#eef2f8}
 .hero .fine{margin:16px 0 0;font-size:14px;color:#8b99ae}
 .stage{position:relative;max-width:1060px;margin:54px auto 0}
-.frame{border-radius:16px 16px 0 0;background:#1a2438;padding:10px 10px 0;box-shadow:0 -10px 80px rgba(91,75,219,.35),0 30px 80px rgba(0,0,0,.5);border:1px solid #2a3750;border-bottom:0}
+.frame{border-radius:16px;background:#1a2438;padding:10px 10px 0;box-shadow:0 -10px 80px rgba(91,75,219,.35),0 30px 80px rgba(0,0,0,.5);border:1px solid #2a3750;border-bottom:1px solid #2a3750;padding-bottom:10px}
 .frame .dots{display:flex;gap:6px;padding:2px 6px 10px}.frame .dots i{width:10px;height:10px;border-radius:50%;background:#3a4864}
-.frame img{border-radius:8px 8px 0 0;width:100%}
-.phone{position:absolute;right:-18px;bottom:-30px;width:23%;min-width:130px;border-radius:26px;padding:6px;background:#1a2438;border:1px solid #2a3750;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.frame img{border-radius:8px;width:100%}
+.phone{position:absolute;right:15%;bottom:-30px;width:20%;min-width:96px;z-index:2;border-radius:26px;padding:6px;background:#1a2438;border:1px solid #2a3750;box-shadow:0 24px 60px rgba(0,0,0,.55)}
 .phone img{border-radius:21px}
 .mode{display:inline-flex;background:#1a2438;border:1px solid #2a3750;border-radius:999px;padding:4px;gap:2px;margin-bottom:18px}
 .mode button{border:0;background:transparent;color:#b6c2d4;font:700 14px "Plus Jakarta Sans",sans-serif;padding:7px 16px;border-radius:999px;cursor:pointer}
@@ -142,7 +143,8 @@ dialog.lb img{max-height:90vh;border-radius:12px}
 .rcpt .ok{display:inline-block;border:1.5px solid #16a34a;color:#16a34a;padding:.1em .7em;border-radius:.3em;margin-top:.4em;font-weight:800}
 .rcpt .bars{height:2.2em;margin:.7em auto 0;width:80%;background:repeating-linear-gradient(90deg,#1b1f27 0 2px,#fff 2px 4px,#1b1f27 4px 5px,#fff 5px 8px,#1b1f27 8px 11px,#fff 11px 12px)}
 .hero-print .rcpt .x{display:none}.hero-print .rcpt{padding-top:2.2em}
-.t3d{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}.hero-t3d{position:absolute;left:-70px;bottom:-30px;width:380px;z-index:3}.t3dbox{width:310px;max-width:80%}.hwbox .rcpt{margin-bottom:0}
+.hw3{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));overflow:visible}
+.hero-prn{position:absolute;left:-5%;bottom:-3%;width:29%;z-index:3}.hero-card{position:absolute;right:-5%;bottom:-6%;width:23%;z-index:3}
 .printer{position:relative;z-index:2;display:block;width:100%;filter:drop-shadow(0 .9em 1.2em rgba(0,0,0,.45))}
 .term{display:block;width:8.6em;filter:drop-shadow(0 1em 1.4em rgba(0,0,0,.5))}
 .hero-print{position:absolute;left:-30px;bottom:-6px;width:12.5em;z-index:3;--u:17px}
@@ -150,14 +152,51 @@ dialog.lb img{max-height:90vh;border-radius:12px}
 .hwbox{position:relative;border-radius:var(--r);background:radial-gradient(420px 300px at 80% 0,rgba(91,75,219,.5),transparent 65%),radial-gradient(360px 260px at 0 100%,rgba(217,240,74,.18),transparent 65%),var(--navy);padding:2.4em 1.4em 2em;display:flex;gap:2.2em;justify-content:center;align-items:flex-end;flex-wrap:wrap;min-height:26em;overflow:hidden;--u:18px}
 .hwbox .term{--u:18px}
 .cardwrap{position:relative}
-@media(max-width:1100px){.hero-t3d{left:-20px;width:270px}}
-@media(max-width:900px){.hero-t3d{width:200px;left:-14px;bottom:-24px}}
-@media(max-width:520px){.hero-t3d{width:130px;left:-8px;bottom:-14px}.hwbox{--u:15px}}
+
+
+
+
+/* motion */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{0%,100%{background-position:0 0,0 0,0 0}50%{background-position:40px -20px,-30px 20px,0 0}}
+@keyframes feed{0%{transform:translateY(175px);opacity:1}55%{transform:translateY(0)}88%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes cardtap{0%{transform:translate(34px,-80px);opacity:0}10%{opacity:1;transform:translate(34px,-80px)}34%{transform:translate(0,18px)}80%{transform:translate(0,18px);opacity:1}92%{transform:translate(34px,-80px);opacity:0}100%{transform:translate(34px,-80px);opacity:0}}
+@keyframes tapOff{0%,34%{opacity:1}38%,86%{opacity:0}90%,100%{opacity:1}}
+@keyframes okOn{0%,35%{opacity:0}40%,84%{opacity:1}89%,100%{opacity:0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}70%,100%{box-shadow:0 0 0 18px rgba(22,163,74,0)}}
+@keyframes ledp{0%,100%{opacity:.18}50%{opacity:.7}}
+.hero .pill{animation:fadeUp .7s both}.hero h1{animation:fadeUp .8s .1s both}.hero p.lead{animation:fadeUp .8s .22s both}.hero .btns{animation:fadeUp .8s .34s both}.hero .fine{animation:fadeUp .8s .44s both}
+.hero .mode{animation:fadeUp .8s .5s both}.hero .frame{animation:rise 1s .55s both}.hero .phone{animation:rise 1s .8s both}
+.hero-prn{animation:rise 1s 1s both}.hero-card{animation:rise 1s 1.15s both}
+.hero-prn .prn,.hero-card .ctm,.hero .phone img{will-change:transform}
+.fl{animation:rise 1s 1s both,floatY 6s 2s ease-in-out infinite}.fl2{animation:rise 1s 1.15s both,floatY 7s 2.4s ease-in-out infinite}
+.hero .phone{animation:rise 1s .8s both,floatY 8s 2s ease-in-out infinite}
+.hero{animation:drift 18s ease-in-out infinite}
+.paper{animation:feed 7s 1.8s ease-in-out infinite;transform-box:view-box}
+.led{animation:ledp 1.6s ease-in-out infinite}
+.bankcard{animation:cardtap 6s 2s ease-in-out infinite;opacity:0}
+.scr-tap{animation:tapOff 6s 2s infinite}.scr-ok{animation:okOn 6s 2s infinite;opacity:0}
+.floatwa{animation:ring 2.4s infinite}
+.btn.lime{position:relative;overflow:hidden}
+.btn.lime:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s 2.5s infinite}
+@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+.card,.benefit,.stat,.plan,.step{transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover,.plan:hover,.step:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,23,34,.16)}
+.benefit:hover,.stat:hover{transform:translateY(-5px);border-color:#34466a}
+.shot{transition:transform .4s,box-shadow .4s}.shot:hover{transform:scale(1.025) translateY(-4px);box-shadow:0 24px 50px rgba(15,23,34,.22)}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.in.card:hover,.js .rv.in.plan:hover,.js .rv.in.step:hover{transform:translateY(-6px);transition-delay:0s;transition-duration:.3s}
+.js .rv-l{opacity:0;transform:translateX(-40px)}.js .rv-r{opacity:0;transform:translateX(40px)}
+.js .rv-l.in,.js .rv-r.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hero *,.hero,.fl,.fl2,.paper,.bankcard,.scr-tap,.scr-ok,.floatwa,.led{animation:none!important}.bankcard{opacity:1}.js .rv{opacity:1;transform:none}.paper{transform:none}.scr-tap{opacity:0}.scr-ok{opacity:1}}
 @media(max-width:900px){
  nav.main a:not(.btn){display:none}nav.main{gap:8px}
  section{padding:64px 0}
  .showcase,.showcase.rev,.two{grid-template-columns:1fr;gap:28px;margin-top:56px}.showcase.rev .txt{order:0}
- .phone{right:6px;bottom:-24px;width:26%}
+ .phone{right:17%;bottom:-24px;width:21%}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}
  .hero{padding-top:56px}
  .cta{margin:0 12px;padding:48px 20px}
