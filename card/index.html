@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c111b">
+<title>Your stamp card</title>
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{--bg:#f3f5f9;--panel:#fff;--ink:#111b2e;--mute:#64708a;--line:#e2e7ef;--brand:#2456d6;--gold:#f5b81c;--ok:#14804a;--hero1:#0e1a33;--hero2:#1d3b8f}
+@media (prefers-color-scheme:dark){:root{--bg:#0c111b;--panel:#151d2d;--ink:#eef2fa;--mute:#9aa6bd;--line:#24304a;--brand:#7aa2ff}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.hero{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:#fff;padding:26px 20px 70px;text-align:center}
+.hero .shop{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hero h1{margin:6px 0 2px;font-size:26px;line-height:1.2}
+.hero p{margin:0;opacity:.85;font-size:15px}
+.wrap{max-width:460px;margin:-48px auto 0;padding:0 16px 28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 8px 28px rgba(8,16,40,.14);margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:17px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 8px}
+.stamps.many{grid-template-columns:repeat(4,1fr)}
+.st{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2.5px dashed var(--line);color:var(--mute);font-weight:700;font-size:15px;position:relative}
+.st.on{border:2.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,#ffe08a,var(--gold));color:#4b3300;box-shadow:0 3px 10px rgba(245,184,28,.45);animation:pop .5s ease both}
+.st.on svg{width:56%;height:56%}
+.st.gift{border-style:solid;border-color:var(--ok);color:var(--ok)}
+.st:nth-child(2){animation-delay:.08s}.st:nth-child(3){animation-delay:.16s}.st:nth-child(4){animation-delay:.24s}.st:nth-child(5){animation-delay:.32s}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffb300);border-radius:99px;transition:width .6s}
+.free{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--ok) 14%,var(--panel));border:2px solid var(--ok);border-radius:16px;padding:12px 14px;margin-top:12px}
+.free b{font-size:17px;display:block}
+.free svg{flex:none;width:34px;height:34px;color:var(--ok)}
+.offers{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.offers li{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--brand) 9%,var(--panel));border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-weight:600}
+.offers li svg{flex:none;width:22px;height:22px;color:var(--brand);margin-top:1px}
+.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
+.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:8px}
+.foot a{color:var(--brand)}
+.none{text-align:center;color:var(--mute);padding:6px 0}
+@media (prefers-reduced-motion:reduce){.st.on{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="shop" id="shop">Stamp card</div><h1 id="hi">Welcome</h1><p id="hp"></p></div>
+<div class="wrap">
+  <div class="card" id="cardbox" hidden>
+    <h2>Your stamps</h2>
+    <p class="sub" id="cnt"></p>
+    <div class="stamps" id="stamps"></div>
+    <div class="bar"><i id="barfill" style="width:0"></i></div>
+    <p class="sub" id="next"></p>
+    <div class="free" id="free" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2.5 0-4.5-1-4.5-3a2 2 0 0 1 4-.5L12 8zM12 8c2.5 0 4.5-1 4.5-3a2 2 0 0 0-4-.5L12 8z"/></svg>
+      <div><b id="freet"></b><span class="sub">Show this screen at the counter to use it.</span></div>
+    </div>
+  </div>
+  <div class="card" id="offerbox" hidden>
+    <h2>Offers for you</h2>
+    <ul class="offers" id="offers"></ul>
+  </div>
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="how" id="how"></ol>
+  </div>
+  <p class="foot" id="asof"></p>
+  <p class="foot">Stamps are confirmed by the shop's own records when you use a free service.</p>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)};
+  function g(k,d){var v=q.get(k);return v===null||v===""?d:v}
+  function num(k,d,lo,hi){var v=parseInt(g(k,""),10);if(isNaN(v))return d;return Math.max(lo,Math.min(hi,v))}
+  var shop=g("s","").slice(0,40),name=g("n","").slice(0,30),need=num("k",5,1,20),prog=num("p",0,0,19),free=num("f",0,0,99),
+      reward=g("r","free service").slice(0,40),m=g("m","1000").slice(0,12),cur=g("c","").slice(0,6),d=g("d","").slice(0,10),
+      offers=g("o","").split("|").map(function(x){return x.trim()}).filter(Boolean).slice(0,8);
+  if(prog>=need)prog=need-1;
+  if(shop){$("shop").textContent=shop;document.title=shop+" stamp card"}
+  $("hi").textContent=name?"Hello, "+name:"Welcome";
+  $("hp").textContent=name?"Here are your stamps and offers":"Our offers and stamp card";
+  var amt=(cur?cur+" ":"")+Number(m).toLocaleString();
+  if(q.has("p")||q.has("f")){
+    $("cardbox").hidden=false;
+    var box=$("stamps");if(need>5)box.className="stamps many";
+    var done=free>0&&prog===0?need:prog,tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    for(var i=1;i<=need;i++){var s=document.createElement("div");s.className="st"+(i<=done?" on":"");if(i<=done)s.innerHTML=tick;else s.textContent=i;box.appendChild(s)}
+    $("cnt").textContent=(done)+" of "+need+" stamps";
+    $("barfill").style.width=Math.round(done/need*100)+"%";
+    var left=need-prog;
+    $("next").textContent=free>0&&prog===0?"Card complete. Well done!":left+" more "+(left===1?"stamp":"stamps")+" and your "+reward+" is free.";
+    if(free>0){$("free").hidden=false;$("freet").textContent=free+(free>1?" free ":" free ")+reward+" ready"}
+  }
+  if(offers.length){
+    $("offerbox").hidden=false;var ul=$("offers");
+    offers.forEach(function(t){var li=document.createElement("li");li.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>';var sp=document.createElement("span");sp.textContent=t;li.appendChild(sp);ul.appendChild(li)});
+  }
+  var how=$("how");
+  [ "Get 1 stamp on every bill of "+amt+" or more.",
+    "Collect "+need+" stamps to get a free "+reward+".",
+    "Give your name and phone number at the counter so your stamps are saved.",
+    "Scan the QR on your latest bill to see your updated stamps." ].forEach(function(t){var li=document.createElement("li");li.textContent=t;how.appendChild(li)});
+  if(d)$("asof").textContent="Stamps shown as of your bill on "+d+".";
+})();
+</script>
+</body>
+</html>
