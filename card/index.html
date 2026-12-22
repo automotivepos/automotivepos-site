@@ -64,6 +64,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 .prize svg{width:44px;height:44px}
 .spark{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0;animation:fly 1.2s ease-out forwards}
 @keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(360deg)}}
+.newtag{background:#e11d48;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px;vertical-align:middle;margin-left:6px;animation:pop .5s ease both}
+.offs{display:grid;gap:12px;margin-top:10px}
+.off{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.off img{width:100%;display:block;max-height:340px;object-fit:cover;cursor:zoom-in}
+.off .ob{padding:10px 12px}.off b{font-size:16px;display:block}.off p{margin:4px 0 0;color:var(--mute);font-size:14px;white-space:pre-line}.off small{display:block;margin-top:6px;color:var(--brand);font-weight:600}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:50;padding:12px}.zoom img{max-width:100%;max-height:100%;border-radius:10px}
 .inst{display:flex;gap:12px;align-items:center}
 .inst svg{flex:none;width:38px;height:38px;color:var(--brand)}
 .inst b{display:block}
@@ -84,7 +90,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     <p class="sub" id="next"></p>
     <div class="free" id="free" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2.5 0-4.5-1-4.5-3a2 2 0 0 1 4-.5L12 8zM12 8c2.5 0 4.5-1 4.5-3a2 2 0 0 0-4-.5L12 8z"/></svg>
-      <div><b id="freet"></b><span class="sub">Show this screen at the counter to use it.</span></div>
+      <div><b id="freet"></b><span class="sub">Open a gift box below to see your free service.</span></div>
     </div>
   </div>
   <div class="card" id="giftbox" hidden>
@@ -92,6 +98,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     <p class="sub" id="gifthint">Tap a gift box to open it. You get one surprise gift with every bill.</p>
     <div class="gifts" id="gifts"></div>
     <div class="prize" id="prize" hidden></div>
+  </div>
+  <div class="card" id="offerbox" hidden>
+    <h2>Latest offers <span class="newtag" id="newtag" hidden>NEW</span></h2>
+    <div class="offs" id="offs"></div>
   </div>
   <div class="card" id="instbox" hidden>
     <div class="inst">
@@ -107,6 +117,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
   <p class="foot" id="asof"></p>
   <p class="foot">Stamps are confirmed by the shop's own records when you use a free service.</p>
 </div>
+<script src="card-config.js"></script>
 <script>
 (function(){
   try{if(location.search.length>1)localStorage.setItem("lastcard",location.search);else{var lc=localStorage.getItem("lastcard");if(lc){history.replaceState(null,"",location.pathname+lc)}}}catch(e){}
@@ -114,7 +125,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
   function g(k,d){var v=q.get(k);return v===null||v===""?d:v}
   function num(k,d,lo,hi){var v=parseInt(g(k,""),10);if(isNaN(v))return d;return Math.max(lo,Math.min(hi,v))}
   var shop=g("s","").slice(0,40),name=g("n","").slice(0,30),need=num("k",5,1,20),prog=num("p",0,0,19),free=num("f",0,0,99),
-      reward=g("r","free service").slice(0,40),m=g("m","1000").slice(0,12),cur=g("c","").slice(0,6),d=g("d","").slice(0,10),
+      reward="service gift",m=g("m","1000").slice(0,12),cur=g("c","").slice(0,6),d=g("d","").slice(0,10),
       offers=g("o","").split("|").map(function(x){return x.trim()}).filter(Boolean).slice(0,8);
   if(prog>=need)prog=need-1;
   if(shop){$("shop").textContent=shop;document.title=shop+" stamp card"}
@@ -129,36 +140,68 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     $("cnt").textContent=(done)+" of "+need+" stamps";
     $("barfill").style.width=Math.round(done/need*100)+"%";
     var left=need-prog;
-    $("next").textContent=free>0&&prog===0?"Card complete. Well done!":left+" more "+(left===1?"stamp":"stamps")+" and your "+reward+" is free.";
-    if(free>0){$("free").hidden=false;$("freet").textContent=free+(free>1?" free ":" free ")+reward+" ready"}
+    $("next").textContent=free>0&&prog===0?"Card complete. Well done! Open a gift box below.":left+" more "+(left===1?"stamp":"stamps")+" and you can open a gift box for a free service.";
+    if(free>0){$("free").hidden=false;$("freet").textContent=free+" free service gift"+(free>1?"s":"")+" ready"}
   }
-  var GIFTS={1:"Free car wash",2:"Free car scanning",3:"Free brake check",4:"10% off brake service",5:"Free oil top-up",6:"Free AC check",7:"Free battery test",8:"Free tyre air and pressure check",9:"Free headlight check",10:"5% off your next bill",11:"Free interior vacuum",12:"Free engine health check"};
-  var pool=[];(g("g","").split(",")).forEach(function(x){x=parseInt(x,10);if(GIFTS[x])pool.push(GIFTS[x])});
-  offers.forEach(function(t){pool.push(t)});
-  var key=[shop,name,g("d",""),prog,free].join("|");
+  var OLD={1:"Free car wash",2:"Free car scanning",3:"Free brake check",4:"10% off brake service",5:"Free oil top-up",6:"Free AC check",7:"Free battery test",8:"Free tyre air and pressure check",9:"Free headlight check",10:"5% off your next bill",11:"Free interior vacuum",12:"Free engine health check"};
+  var gp=g("g",""),pool=[];
+  if(/^[\d,]+$/.test(gp)){gp.split(",").forEach(function(x){x=parseInt(x,10);if(OLD[x])pool.push(OLD[x])})}else{gp.split("|").forEach(function(x){x=x.trim();if(x)pool.push(x.slice(0,40))})}
+  var cards=num("x",0,0,999),key=[shop,name,cards].join("|");
   function rnd(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296}}
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return window.__m&&window.__m[k]||null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){(window.__m=window.__m||{})[k]=v}}};
-  if(pool.length){
+  if(pool.length&&q.has("p")){
     $("giftbox").hidden=false;
-    var r=rnd(key),idx=pool.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
-    var cols=[["#ff5d73","#ffb3bd"],["#3b82f6","#a9c9ff"],["#16a34a","#a8e6c0"]],box=$("gifts"),sk="gift:"+key,opened=store.get(sk);
+    var unlocked=free>0,r=rnd(key),idx=pool.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
+    var cols=[["#ff5d73","#ffb3bd"],["#3b82f6","#a9c9ff"],["#16a34a","#a8e6c0"]],box=$("gifts"),sk="gift:"+key,opened=unlocked?store.get(sk):null;
     function giftSvg(c){return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="44" width="72" height="46" rx="7" fill="'+c[0]+'"/><rect x="44" y="44" width="12" height="46" fill="#ffd45e"/><g class="lid"><rect x="8" y="30" width="84" height="18" rx="6" fill="'+c[1]+'"/><rect x="44" y="30" width="12" height="18" fill="#ffd45e"/><path d="M50 30C38 12 22 18 32 29c5 5 18 1 18 1zM50 30C62 12 78 18 68 29c-5 5-18 1-18 1z" fill="#ffd45e" stroke="#e0a800" stroke-width="2"/></g></svg>'}
-    var nBox=3,btns=[];
-    for(var b=0;b<nBox;b++){(function(b){var el=document.createElement("button");el.type="button";el.className="gb idle";el.innerHTML=giftSvg(cols[b])+'<small>Gift '+(b+1)+'</small>';box.appendChild(el);btns.push(el);
-      el.onclick=function(){var cur=store.get(sk);if(cur!==null&&cur!==undefined&&cur!==""&&String(b)!==String(cur))return;if(cur===null||cur===""||cur===undefined)store.set(sk,String(b));show(b,true)}})(b)}
+    var btns=[];
+    for(var b=0;b<3;b++){(function(b){var el=document.createElement("button");el.type="button";el.className="gb "+(unlocked?"idle":"locked");el.innerHTML=giftSvg(cols[b])+'<small>'+(unlocked?'Gift '+(b+1):'Locked')+'</small>';box.appendChild(el);btns.push(el);
+      el.onclick=function(){if(!unlocked)return;var cur=store.get(sk);if(cur!==null&&cur!==undefined&&cur!==""&&String(b)!==String(cur))return;if(cur===null||cur===""||cur===undefined)store.set(sk,String(b));show(b,true)}})(b)}
+    if(unlocked){$("gifthint").textContent="Your card is complete! Tap one gift box. You win one random free service."}
+    else{$("gifthint").textContent="Collect "+need+" stamps to unlock a gift box. "+(need-prog)+" more to go."}
     function show(b,fx){
       var text=pool[idx[b%idx.length]];
-      btns.forEach(function(el,i){el.classList.remove("idle");if(i===b){el.classList.add("open");el.querySelector("small").textContent="Opened"}else{el.classList.add("locked");el.querySelector("small").textContent="Next bill"}});
-      var pz=$("prize");pz.hidden=false;pz.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><div class="sm">Your gift is</div><div class="big"></div><div class="sm">Show this screen at the counter on your next visit.</div>';
+      btns.forEach(function(el,i){el.classList.remove("idle");if(i===b){el.classList.add("open");el.querySelector("small").textContent="Opened"}else{el.classList.add("locked");el.querySelector("small").textContent="Not this one"}});
+      var pz=$("prize");pz.hidden=false;pz.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><div class="sm">You won</div><div class="big"></div><div class="sm">Show this screen at the counter to get it free.</div>';
       pz.querySelector(".big").textContent=text;
-      $("gifthint").textContent="You opened a gift. A new gift pack comes with your next bill.";
+      $("gifthint").textContent="You opened your gift. Show it at the counter.";
       if(fx&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var cs=["#ff5d73","#3b82f6","#16a34a","#f5b81c","#a855f7"];for(var n=0;n<22;n++){var sp=document.createElement("i");sp.className="spark";sp.style.left="50%";sp.style.top="40%";sp.style.background=cs[n%5];sp.style.setProperty("--x",(Math.random()*240-120)+"px");sp.style.setProperty("--y",(Math.random()*-120-10)+"px");pz.appendChild(sp)}setTimeout(function(){pz.querySelectorAll(".spark").forEach(function(x){x.remove()})},1400)}
     }
     if(opened!==null&&opened!==""&&opened!==undefined)show(parseInt(opened,10)||0,false);
   }
+  /* the shop's own offers, live from the shop (pictures and text) */
+  (function(){
+    var sid=g("i","").replace(/[^a-z0-9]/gi,"").slice(0,24),cfg=window.CARD_CFG||{},ck="offers:"+sid;
+    if(!sid)return;
+    function draw(d){
+      var items=(d.items||[]).filter(function(o){return !o.u||o.u>=new Date().toISOString().slice(0,10)});
+      if(!items.length){$("offerbox").hidden=true;return}
+      $("offerbox").hidden=false;var box=$("offs");box.innerHTML="";
+      items.forEach(function(o){var c=document.createElement("div");c.className="off";
+        if(o.img&&/^data:image\/(jpeg|png|webp);base64,/.test(o.img)){var im=document.createElement("img");im.src=o.img;im.alt=o.t||"Offer";im.onclick=function(){var z=document.createElement("div");z.className="zoom";var i2=document.createElement("img");i2.src=o.img;z.appendChild(i2);z.onclick=function(){z.remove()};document.body.appendChild(z)};c.appendChild(im)}
+        var b=document.createElement("div");b.className="ob";
+        if(o.t){var t=document.createElement("b");t.textContent=o.t;b.appendChild(t)}
+        if(o.d){var p=document.createElement("p");p.textContent=o.d;b.appendChild(p)}
+        if(o.u){var sm=document.createElement("small");sm.textContent="Valid until "+o.u;b.appendChild(sm)}
+        c.appendChild(b);box.appendChild(c)});
+      var seen=0;try{seen=+localStorage.getItem("seen:"+sid)||0}catch(e){}
+      if(d.at&&d.at>seen){$("newtag").hidden=false;try{if(navigator.vibrate)navigator.vibrate(60)}catch(e){}}
+      try{localStorage.setItem("seen:"+sid,String(d.at||Date.now()))}catch(e){}
+    }
+    var cached=null;try{cached=JSON.parse(localStorage.getItem(ck)||"null")}catch(e){}
+    if(cached)draw(cached);
+    if(!cfg.apiKey||!cfg.projectId)return;
+    fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cfg.projectId)+"/databases/(default)/documents/shopOffers/"+encodeURIComponent(sid)+"?key="+encodeURIComponent(cfg.apiKey)).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.fields)return;var f=j.fields,vs=(f.items&&f.items.arrayValue&&f.items.arrayValue.values)||[];
+      var d={at:f.at&&+f.at.integerValue||0,items:vs.map(function(v){var m=(v.mapValue&&v.mapValue.fields)||{},x=function(k){return m[k]&&m[k].stringValue||""};return{t:x("t").slice(0,60),d:x("d").slice(0,300),u:x("u").slice(0,10),img:x("img")}})};
+      if(cached&&cached.at===d.at&&!$("offerbox").hidden)return;
+      try{localStorage.setItem(ck,JSON.stringify(d))}catch(e){}
+      if(cached&&cached.at<d.at){try{localStorage.removeItem("seen:"+sid)}catch(e){}}
+      draw(d)}).catch(function(){});
+  })();
   var how=$("how");
   [ "Get 1 stamp on every bill of "+amt+" or more.",
-    "Collect "+need+" stamps to get a free "+reward+".",
+    "Collect "+need+" stamps, then open a gift box to win a random free service.",
     "Give your name and phone number at the counter so your stamps are saved.",
     "Scan the QR on your latest bill to see your updated stamps." ].forEach(function(t){var li=document.createElement("li");li.textContent=t;how.appendChild(li)});
   if(d)$("asof").textContent="Stamps shown as of your bill on "+d+".";
