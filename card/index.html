@@ -6,7 +6,12 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c111b">
 <title>Your stamp card</title>
-<link rel="icon" href="../icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#f3f5f9;--panel:#fff;--ink:#111b2e;--mute:#64708a;--line:#e2e7ef;--brand:#2456d6;--gold:#f5b81c;--ok:#14804a;--hero1:#0e1a33;--hero2:#1d3b8f}
 @media (prefers-color-scheme:dark){:root{--bg:#0c111b;--panel:#151d2d;--ink:#eef2fa;--mute:#9aa6bd;--line:#24304a;--brand:#7aa2ff}}
@@ -41,6 +46,30 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 .foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:8px}
 .foot a{color:var(--brand)}
 .none{text-align:center;color:var(--mute);padding:6px 0}
+
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}
+.gb{border:0;background:none;padding:6px 0;cursor:pointer;text-align:center;color:var(--ink);font:inherit;-webkit-tap-highlight-color:transparent}
+.gb svg{width:100%;height:auto;display:block;transition:transform .25s}
+.gb:active svg{transform:scale(.94)}
+.gb .lid{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.gb.open .lid{transform:translateY(-14px) rotate(-14deg)}
+.gb.idle svg{animation:wob 2.6s ease-in-out infinite}
+.gb:nth-child(2).idle svg{animation-delay:.4s}.gb:nth-child(3).idle svg{animation-delay:.8s}
+@keyframes wob{0%,100%{transform:rotate(0)}8%{transform:rotate(-5deg)}16%{transform:rotate(5deg)}24%{transform:rotate(-3deg)}32%{transform:rotate(0)}}
+.gb.locked{opacity:.38;filter:grayscale(.6);cursor:default}.gb.locked svg{animation:none}
+.gb small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.prize{margin-top:12px;border-radius:18px;padding:16px;text-align:center;background:linear-gradient(135deg,#ffe9a8,#ffc94d);color:#4b3300;border:2px solid var(--gold);animation:pop .55s ease both;position:relative;overflow:hidden}
+.prize .big{font-size:21px;font-weight:800;line-height:1.25;margin:4px 0}
+.prize .sm{font-size:13px;opacity:.85}
+.prize svg{width:44px;height:44px}
+.spark{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0;animation:fly 1.2s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(360deg)}}
+.inst{display:flex;gap:12px;align-items:center}
+.inst svg{flex:none;width:38px;height:38px;color:var(--brand)}
+.inst b{display:block}
+.btn{appearance:none;border:0;background:var(--brand);color:#fff;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;margin-top:8px;cursor:pointer}
+.btn.ghost{background:none;color:var(--brand);border:1.5px solid var(--brand)}
+@media (prefers-reduced-motion:reduce){.gb.idle svg,.prize,.spark{animation:none}.gb .lid{transition:none}}
 @media (prefers-reduced-motion:reduce){.st.on{animation:none}.bar i{transition:none}}
 </style>
 </head>
@@ -58,9 +87,18 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
       <div><b id="freet"></b><span class="sub">Show this screen at the counter to use it.</span></div>
     </div>
   </div>
-  <div class="card" id="offerbox" hidden>
-    <h2>Offers for you</h2>
-    <ul class="offers" id="offers"></ul>
+  <div class="card" id="giftbox" hidden>
+    <h2>Your gift pack</h2>
+    <p class="sub" id="gifthint">Tap a gift box to open it. You get one surprise gift with every bill.</p>
+    <div class="gifts" id="gifts"></div>
+    <div class="prize" id="prize" hidden></div>
+  </div>
+  <div class="card" id="instbox" hidden>
+    <div class="inst">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3M10 19h4"/></svg>
+      <div><b>Keep this card on your phone</b><span class="sub" id="insttxt">Save it to your home screen to open it any time.</span></div>
+    </div>
+    <button class="btn" id="instbtn" hidden>Save to my phone</button>
   </div>
   <div class="card">
     <h2>How it works</h2>
@@ -71,6 +109,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 </div>
 <script>
 (function(){
+  try{if(location.search.length>1)localStorage.setItem("lastcard",location.search);else{var lc=localStorage.getItem("lastcard");if(lc){history.replaceState(null,"",location.pathname+lc)}}}catch(e){}
   var q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)};
   function g(k,d){var v=q.get(k);return v===null||v===""?d:v}
   function num(k,d,lo,hi){var v=parseInt(g(k,""),10);if(isNaN(v))return d;return Math.max(lo,Math.min(hi,v))}
@@ -93,9 +132,29 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     $("next").textContent=free>0&&prog===0?"Card complete. Well done!":left+" more "+(left===1?"stamp":"stamps")+" and your "+reward+" is free.";
     if(free>0){$("free").hidden=false;$("freet").textContent=free+(free>1?" free ":" free ")+reward+" ready"}
   }
-  if(offers.length){
-    $("offerbox").hidden=false;var ul=$("offers");
-    offers.forEach(function(t){var li=document.createElement("li");li.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>';var sp=document.createElement("span");sp.textContent=t;li.appendChild(sp);ul.appendChild(li)});
+  var GIFTS={1:"Free car wash",2:"Free car scanning",3:"Free brake check",4:"10% off brake service",5:"Free oil top-up",6:"Free AC check",7:"Free battery test",8:"Free tyre air and pressure check",9:"Free headlight check",10:"5% off your next bill",11:"Free interior vacuum",12:"Free engine health check"};
+  var pool=[];(g("g","").split(",")).forEach(function(x){x=parseInt(x,10);if(GIFTS[x])pool.push(GIFTS[x])});
+  offers.forEach(function(t){pool.push(t)});
+  var key=[shop,name,g("d",""),prog,free].join("|");
+  function rnd(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296}}
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return window.__m&&window.__m[k]||null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){(window.__m=window.__m||{})[k]=v}}};
+  if(pool.length){
+    $("giftbox").hidden=false;
+    var r=rnd(key),idx=pool.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
+    var cols=[["#ff5d73","#ffb3bd"],["#3b82f6","#a9c9ff"],["#16a34a","#a8e6c0"]],box=$("gifts"),sk="gift:"+key,opened=store.get(sk);
+    function giftSvg(c){return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="44" width="72" height="46" rx="7" fill="'+c[0]+'"/><rect x="44" y="44" width="12" height="46" fill="#ffd45e"/><g class="lid"><rect x="8" y="30" width="84" height="18" rx="6" fill="'+c[1]+'"/><rect x="44" y="30" width="12" height="18" fill="#ffd45e"/><path d="M50 30C38 12 22 18 32 29c5 5 18 1 18 1zM50 30C62 12 78 18 68 29c-5 5-18 1-18 1z" fill="#ffd45e" stroke="#e0a800" stroke-width="2"/></g></svg>'}
+    var nBox=3,btns=[];
+    for(var b=0;b<nBox;b++){(function(b){var el=document.createElement("button");el.type="button";el.className="gb idle";el.innerHTML=giftSvg(cols[b])+'<small>Gift '+(b+1)+'</small>';box.appendChild(el);btns.push(el);
+      el.onclick=function(){var cur=store.get(sk);if(cur!==null&&cur!==undefined&&cur!==""&&String(b)!==String(cur))return;if(cur===null||cur===""||cur===undefined)store.set(sk,String(b));show(b,true)}})(b)}
+    function show(b,fx){
+      var text=pool[idx[b%idx.length]];
+      btns.forEach(function(el,i){el.classList.remove("idle");if(i===b){el.classList.add("open");el.querySelector("small").textContent="Opened"}else{el.classList.add("locked");el.querySelector("small").textContent="Next bill"}});
+      var pz=$("prize");pz.hidden=false;pz.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><div class="sm">Your gift is</div><div class="big"></div><div class="sm">Show this screen at the counter on your next visit.</div>';
+      pz.querySelector(".big").textContent=text;
+      $("gifthint").textContent="You opened a gift. A new gift pack comes with your next bill.";
+      if(fx&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var cs=["#ff5d73","#3b82f6","#16a34a","#f5b81c","#a855f7"];for(var n=0;n<22;n++){var sp=document.createElement("i");sp.className="spark";sp.style.left="50%";sp.style.top="40%";sp.style.background=cs[n%5];sp.style.setProperty("--x",(Math.random()*240-120)+"px");sp.style.setProperty("--y",(Math.random()*-120-10)+"px");pz.appendChild(sp)}setTimeout(function(){pz.querySelectorAll(".spark").forEach(function(x){x.remove()})},1400)}
+    }
+    if(opened!==null&&opened!==""&&opened!==undefined)show(parseInt(opened,10)||0,false);
   }
   var how=$("how");
   [ "Get 1 stamp on every bill of "+amt+" or more.",
@@ -103,6 +162,22 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     "Give your name and phone number at the counter so your stamps are saved.",
     "Scan the QR on your latest bill to see your updated stamps." ].forEach(function(t){var li=document.createElement("li");li.textContent=t;how.appendChild(li)});
   if(d)$("asof").textContent="Stamps shown as of your bill on "+d+".";
+
+  /* save to home screen */
+  (function(){
+    var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+    try{var base=location.href.replace(/[^\/?#]*([?#].*)?$/,"");var mf={name:(shop||"Stamp card")+" stamp card",short_name:(shop||"Stamp card").slice(0,12),start_url:location.href,scope:base,display:"standalone",background_color:"#0e1a33",theme_color:"#0e1a33",icons:[{src:base+"icon-192.png",sizes:"192x192",type:"image/png"},{src:base+"icon-512.png",sizes:"512x512",type:"image/png"}]};
+      document.getElementById("mf").href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}))}catch(e){}
+    if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+    if(standalone)return;
+    var box=$("instbox"),btn=$("instbtn"),tx=$("insttxt"),dp=null,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    box.hidden=false;
+    if(ios)tx.textContent="Tap the Share button, then \"Add to Home Screen\".";
+    else tx.textContent="Tap Save to my phone, or open the browser menu and choose \"Add to Home screen\".";
+    window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;btn.hidden=false});
+    btn.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;btn.hidden=true})};
+    window.addEventListener("appinstalled",function(){box.hidden=true});
+  })();
 })();
 </script>
 </body>
