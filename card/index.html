@@ -129,12 +129,52 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 .btn.ghost{background:none;color:var(--brand);border:1.5px solid var(--brand)}
 @media (prefers-reduced-motion:reduce){.gb.idle svg,.prize,.spark{animation:none}.gb .lid{transition:none}}
 @media (prefers-reduced-motion:reduce){.st.on{animation:none}.bar i{transition:none}}
+
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--hero2),var(--brand));color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.logo.big{width:76px;height:76px;border-radius:24px;font-size:38px;margin:0 auto 14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.abtns{display:flex;gap:6px;flex:none}
+.ib{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font:inherit;font-weight:800;padding:0}
+.ib svg{width:19px;height:19px}.ib.av.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.hero{padding:20px 20px 64px}
+.hero h1{font-size:24px}
+.sync{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;color:#fff;margin-top:10px}
+.sync:empty{display:none}
+.sync::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80}
+.tools{display:flex;justify-content:center}
+.card{border-radius:20px;box-shadow:0 6px 22px rgba(8,16,40,.08);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.card h2{font-size:17px;letter-spacing:-.01em}
+.wrap{margin-top:-44px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabbar button{appearance:none;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:11.5px;font-weight:700;padding:6px 18px;border-radius:14px;position:relative;cursor:pointer;min-width:84px}
+.tabbar svg{width:23px;height:23px}
+.tabbar button[aria-current="page"]{color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,transparent)}
+.dot{position:absolute;top:4px;right:26px;width:9px;height:9px;border-radius:50%;background:#e11d48;border:2px solid var(--panel)}
+.gbtn{appearance:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:13px 16px;border-radius:14px;border:1px solid #d3d9e6;background:#fff;color:#1f2937;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.prof{display:flex;align-items:center;gap:12px;margin-bottom:6px}.prof b{display:block;overflow-wrap:anywhere}
+.av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.ib.av{border-radius:50%}
+.gate{position:fixed;inset:0;z-index:90;background:linear-gradient(165deg,var(--hero1),var(--hero2));display:grid;place-items:center;padding:24px;color:#fff;overflow:auto}
+.gin{max-width:380px;width:100%;text-align:center}
+.gin h1{margin:4px 0 8px;font-size:30px;letter-spacing:-.02em}
+.gin p{margin:0 0 12px;opacity:.9;font-size:15.5px;line-height:1.5}
+.gshop{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.gate .gbtn{margin-top:16px;border:0}
+.gmsg{min-height:1.3em;font-size:13.5px;margin-top:10px!important;color:#fecaca}
+.gskip{appearance:none;background:none;border:0;color:#fff;opacity:.85;font:inherit;font-weight:600;text-decoration:underline;margin-top:6px;padding:10px;cursor:pointer}
+.mycards a{border-radius:14px}
+@media(min-width:720px){.wrap,.appbar{max-width:560px;margin-left:auto;margin-right:auto}.appbar{border-radius:0 0 16px 16px}}
 </style>
 </head>
 <body>
+<header class="appbar"><div class="brand"><span class="logo" id="logo">S</span><b id="shopbar">Stamp card</b></div>
+  <div class="abtns"><button type="button" class="ib" id="scanbtn" aria-label="Scan QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button type="button" class="ib" id="refbtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button><button type="button" class="ib av" id="avbtn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div></header>
 <div class="hero"><div class="shop" id="shop">Stamp card</div><h1 id="hi">Welcome</h1><p id="hp"></p>
-  <div class="tools"><button type="button" class="chip" id="scanbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Scan QR</button><button type="button" class="chip" id="refbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg>Refresh</button><span id="livemsg"></span></div></div>
-<div class="wrap">
+  <div class="tools"><span id="livemsg" class="sync"></span></div></div>
+<main class="wrap">
+ <section id="v-card">
   <div class="card" id="cardbox" hidden>
     <h2>Your stamps</h2>
     <p class="sub" id="cnt"></p>
@@ -146,24 +186,24 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
       <div><b id="freet"></b><span class="sub">Open a gift box below to see your free service.</span></div>
     </div>
   </div>
-  <div class="nbn" id="nbn" hidden role="button" tabindex="0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><div><span id="nbt">New offers from the shop</span><small id="nbs"></small></div></div>
-  <div class="card" id="acctbox">
-    <h2>Save my stamps</h2>
-    <p class="sub" id="acctp">Sign in with Google once. Your stamp cards are saved to your account, so you see them again whenever you open the app, even on a new phone.</p>
-    <div class="acct"><button type="button" class="btn" id="gsign">Sign in with Google</button><button type="button" class="btn ghost" id="notibtn">Turn on offer alerts</button></div>
-    <div class="mycards" id="mycards"></div>
-    <p class="sub" id="acctmsg" style="margin-top:8px"></p>
-  </div>
-  <div class="card" id="hotbox" hidden>
-    <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="#e11d48" style="vertical-align:-3px" aria-hidden="true"><path d="M12 2c1 4-3 5.500-3 9.500a3.500 3.500 0 0 0 7 0c0-1.200-.4-2-1-3 2.500 1.500 4 4 4 6.500a7 7 0 0 1-14 0C5 8.500 10 7 12 2z"/></svg> Hot offers</h2>
-    <div class="hots" id="hots"></div>
-  </div>
   <div class="card" id="giftbox" hidden>
     <h2>Your gift pack</h2>
     <p class="sub" id="gifthint">Tap a gift box to open it. You get one surprise gift with every bill.</p>
     <div class="gifts" id="gifts"></div>
     <div class="prize" id="prize" hidden></div>
   </div>
+  <div class="nbn" id="nbn" hidden role="button" tabindex="0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><div><span id="nbt">New offers from the shop</span><small id="nbs"></small></div></div>
+  <div class="card" id="hotbox" hidden>
+    <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="#e11d48" style="vertical-align:-3px" aria-hidden="true"><path d="M12 2c1 4-3 5.500-3 9.500a3.500 3.500 0 0 0 7 0c0-1.200-.4-2-1-3 2.500 1.500 4 4 4 6.500a7 7 0 0 1-14 0C5 8.500 10 7 12 2z"/></svg> Hot offers</h2>
+    <div class="hots" id="hots"></div>
+  </div>
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="how" id="how"></ol>
+  </div>
+
+ </section>
+ <section id="v-offers" hidden>
   <div class="card" id="offerbox" hidden>
     <h2>All offers <span class="newtag" id="newtag" hidden>NEW</span></h2>
     <div class="tabs" id="otabs"></div>
@@ -174,6 +214,28 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     <p class="sub">Tap to follow the shop and never miss an offer.</p>
     <div class="soc" id="soc"></div>
   </div>
+
+ </section>
+ <section id="v-acct" hidden>
+  <div class="card" id="acctbox">
+    <div id="acct_out">
+      <h2>Save my stamps</h2>
+      <p class="sub">Sign in with Google once. Your stamp cards are saved to your account and sync by themselves, so you see them again whenever you open the app, even on a new phone.</p>
+      <button type="button" class="gbtn" id="gsign"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.500 28.700c-.5-1.500-.8-3-.8-4.700s.3-3.200.8-4.700l-7.900-6.100C.9 16.400 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg><span>Sign in with Google</span></button>
+    </div>
+    <div id="acct_in" hidden>
+      <div class="prof"><span class="av" id="acct_av">?</span><div><b id="acct_email"></b><span class="sub" id="acct_sync">Saved to your Google account</span></div></div>
+      <button type="button" class="btn ghost" id="signout">Sign out</button>
+    </div>
+    <p class="sub" id="acctmsg" style="margin-top:8px"></p>
+    <h2 style="margin-top:14px" id="mycards_h" hidden>My stamp cards</h2>
+    <div class="mycards" id="mycards"></div>
+  </div>
+  <div class="card" id="alertbox">
+    <h2>Offer alerts</h2>
+    <p class="sub">Get a notification when the shop adds a new offer.</p>
+    <button type="button" class="btn" id="notibtn">Turn on offer alerts</button>
+  </div>
   <div class="card" id="instbox" hidden>
     <div class="inst">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v6M9 11.5l3 3 3-3M10 19h4"/></svg>
@@ -181,12 +243,25 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     </div>
     <button class="btn" id="instbtn" hidden>Save to my phone</button>
   </div>
-  <div class="card">
-    <h2>How it works</h2>
-    <ol class="how" id="how"></ol>
-  </div>
+
+ </section>
   <p class="foot" id="asof"></p>
   <p class="foot">Stamps are confirmed by the shop's own records when you use a free service.</p>
+</main>
+<nav class="tabbar" aria-label="Sections">
+  <button type="button" data-v="card" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>My card</span></button>
+  <button type="button" data-v="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.600a2 2 0 0 1-2.800 0L3 13V3h10l7.600 7.600a2 2 0 0 1 0 2.800zM7.500 7.500h.01"/></svg><span>Offers</span><i class="dot" id="offdot" hidden></i></button>
+  <button type="button" data-v="acct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Account</span></button>
+</nav>
+<div class="gate" id="gate" hidden>
+  <div class="gin"><span class="logo big" id="gate_logo">S</span>
+    <div class="gshop" id="gate_shop">Stamp card</div>
+    <h1>Welcome</h1>
+    <p>Sign in with Google to keep your stamp cards safe. They are saved to your account and update by themselves, even on a new phone.</p>
+    <button type="button" class="gbtn" id="gate_in"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M46.500 24.500c0-1.600-.1-3.100-.4-4.500H24v9h12.700c-.6 3-2.300 5.500-4.800 7.200l7.500 5.800c4.400-4.100 7.100-10.100 7.100-17.500z"/><path fill="#FBBC05" d="M10.500 28.700c-.5-1.500-.8-3-.8-4.700s.3-3.200.8-4.700l-7.900-6.100C.9 16.400 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg><span>Continue with Google</span></button>
+    <p class="gmsg" id="gate_msg"></p>
+    <button type="button" class="gskip" id="gate_skip">Not now</button>
+  </div>
 </div>
 <script src="card-config.js"></script>
 <script>
@@ -332,7 +407,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
       items.filter(function(o){return cat==="all"||o.c===cat}).forEach(function(o){box.appendChild(card(o))});
       var seen=0;try{seen=+localStorage.getItem("seen:"+sid)||0}catch(e){}
       if(d.at&&d.at>seen){$("newtag").hidden=false;try{if(navigator.vibrate)navigator.vibrate(60)}catch(e){}
-        if(seen){var nb=$("nbn");$("nbs").textContent=(items[0]&&items[0].t)||"";$("nbt").textContent=(shop||"The shop")+" has new offers";nb.hidden=false;nb.onclick=function(){nb.hidden=true;$("offerbox").scrollIntoView({behavior:"smooth"})};
+        if(seen){var nb=$("nbn");$("nbs").textContent=(items[0]&&items[0].t)||"";$("nbt").textContent=(shop||"The shop")+" has new offers";nb.hidden=false;$("offdot").hidden=false;nb.onclick=function(){nb.hidden=true;window.__tab("offers")};
           try{if("Notification" in window&&Notification.permission==="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){r.showNotification((shop||"Shop")+": new offers",{body:(items[0]&&items[0].t)||"Tap to see the latest offers.",icon:"icon-192.png",tag:"offers",renotify:true,data:{url:location.pathname+location.search}})})}catch(e){}}}
       try{localStorage.setItem("seen:"+sid,String(d.at||Date.now()))}catch(e){}
     }
@@ -351,10 +426,26 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
         cached=d;draw(d)}).catch(function(){})};
     window.__reloadOffers();
   })();
+  /* app shell: tabs, shop logo, sign-in gate */
+  (function(){
+    var sh=shop||"Stamp card",ini=(sh.trim().charAt(0)||"S").toUpperCase();
+    $("logo").textContent=ini;$("gate_logo").textContent=ini;$("shopbar").textContent=sh;$("gate_shop").textContent=sh;document.title=sh+" stamp card";
+    var V={card:"v-card",offers:"v-offers",acct:"v-acct"};
+    window.__tab=function(v){if(!V[v])v="card";Object.keys(V).forEach(function(k){$(V[k]).hidden=k!==v});
+      document.querySelectorAll(".tabbar button").forEach(function(b){if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+      if(v==="offers")$("offdot").hidden=true;try{localStorage.setItem("lasttab",v)}catch(e){}window.scrollTo(0,0)};
+    document.querySelectorAll(".tabbar button").forEach(function(b){b.onclick=function(){window.__tab(b.dataset.v)}});
+    $("avbtn").onclick=function(){window.__tab("acct")};
+    var lt="card";try{lt=localStorage.getItem("lasttab")||"card"}catch(e){}window.__tab(lt==="offers"||lt==="acct"?lt:"card");
+    /* sign-in first, like the shop's own software: shown until the customer signs in (or says not now, for 3 days) */
+    var cfg=window.CARD_CFG||{},signed=false,skip=0;try{signed=localStorage.getItem("gsigned")==="1";skip=+localStorage.getItem("gskip")||0}catch(e){}
+    if(cfg.apiKey&&cfg.projectId&&!signed&&Date.now()-skip>3*864e5&&!window.__short)$("gate").hidden=false;
+    $("gate_skip").onclick=function(){try{localStorage.setItem("gskip",String(Date.now()))}catch(e){}$("gate").hidden=true};
+  })();
   /* Google account: keeps the customer's cards, shows them again whenever the app is opened */
   (function(){
     var cfg=window.CARD_CFG||{},msg=$("acctmsg"),user=null,fbReady=null,cardsMap={};
-    function say(t){msg.textContent=t||""}
+    function say(t){msg.textContent=t||"";var gm=$("gate_msg");if(gm)gm.textContent=t||""}
     if(!cfg.apiKey||!cfg.projectId){$("acctbox").hidden=true;return}
     function loadSdk(){
       if(fbReady)return fbReady;
@@ -369,7 +460,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
     function nameOf(q){var u=new URLSearchParams(q);return{shop:u.get("s")||"Shop",stamps:(u.get("p")||"0")+" of "+(u.get("k")||"5")+" stamps",free:+(u.get("f")||0)}}
     function draw(){
       var box=$("mycards");box.innerHTML="";var ks=Object.keys(cardsMap).sort(function(a,b){return(cardsMap[b].at||0)-(cardsMap[a].at||0)});
-      if(user){$("gsign").textContent="Signed in: "+(user.email||"Google account");$("acctp").textContent="Your stamp cards are saved to your Google account. Open this app any time to see them."}
+      if(user){$("acct_out").hidden=true;$("acct_in").hidden=false;var em=user.email||"Google account",ini=em.charAt(0).toUpperCase();$("acct_email").textContent=em;$("acct_av").textContent=ini;var ab=$("avbtn");ab.textContent=ini;ab.classList.add("on");var ls=0;try{ls=+localStorage.getItem("lastsync")||0}catch(e){}$("acct_sync").textContent=ls?"Synced "+new Date(ls).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"Saved to your Google account"}$("mycards_h").hidden=!ks.length;
       ks.forEach(function(k){var c=cardsMap[k],n=nameOf(c.q),a=el("a");a.href=location.pathname+c.q;var l=el("span",null,n.shop),sm=el("small",null,n.free>0?"Free service ready":n.stamps);var w=el("div");w.appendChild(l);w.appendChild(el("br"));w.appendChild(sm);a.appendChild(w);a.appendChild(el("span",null,"Open"));
         a.onclick=function(e){try{localStorage.setItem("lastcard",c.q)}catch(x){}};box.appendChild(a)})}
     function load(){
@@ -380,19 +471,21 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
       var ks=Object.keys(cardsMap).sort(function(a,b){return(cardsMap[b].at||0)-(cardsMap[a].at||0)}).slice(0,20),m={};ks.forEach(function(k){m[k]=cardsMap[k]});cardsMap=m;
       return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{cards:{stringValue:JSON.stringify(m)},at:{integerValue:String(Date.now())}}})})}).then(function(r){return r.ok})}
     function afterIn(u){
-      user=u;try{localStorage.setItem("gsigned","1")}catch(e){}
+      user=u;try{localStorage.setItem("gsigned","1");localStorage.setItem("lastsync",String(Date.now()))}catch(e){}var gt=$("gate");if(gt)gt.hidden=true;
       return load().then(function(){
         var has=location.search.length>1&&/[?&]s=/.test(location.search);
         if(!has){var ks=Object.keys(cardsMap).sort(function(a,b){return(cardsMap[b].at||0)-(cardsMap[a].at||0)});if(ks.length&&!localStorage.getItem("lastcard")){location.replace(location.pathname+cardsMap[ks[0]].q);return}}
         return save().then(function(ok){draw();say(ok?"Saved to your account.":"Could not save right now. It will try again next time.")})}).catch(function(){draw()})}
     window.__saveCard=function(){if(user)save().catch(function(){})};
-    $("gsign").onclick=function(){
+    window.__gsignIn=$("gsign").onclick=function(){
       if(user){return}
       say("Opening Google...");
       loadSdk().then(function(auth){
         var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});
         return auth.signInWithPopup(pr).then(function(r){say("");return afterIn(r.user)})}).catch(function(e){
         say(e&&e.code==="auth/popup-closed-by-user"?"Sign-in was cancelled.":e&&e.code==="auth/unauthorized-domain"?"The shop must add this website to the allowed domains in Firebase.":e&&e.code==="auth/popup-blocked"?"Allow pop-ups for this page, then try again.":"Sign-in did not work. Check your internet and try again.")})};
+    $("gate_in").onclick=function(){window.__gsignIn()};
+    $("signout").onclick=function(){var done=function(){try{localStorage.removeItem("gsigned");localStorage.removeItem("lastsync")}catch(e){}location.reload()};try{Promise.resolve(window.firebase&&firebase.auth&&firebase.auth().signOut()).then(done,done)}catch(e){done()}};
     var was=false;try{was=localStorage.getItem("gsigned")==="1"}catch(e){}
     if(was){loadSdk().then(function(auth){auth.onAuthStateChanged(function(u){if(u&&!user)afterIn(u)})}).catch(function(){})}
   })();
@@ -418,12 +511,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
       fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cfg.projectId)+"/databases/(default)/documents/loyCards/"+encodeURIComponent(sid+"_"+tok)+"?key="+encodeURIComponent(cfg.apiKey)).then(function(r){return r.ok?r.json():null}).then(function(j){
         if(!j||!j.fields){if(manual)say("No newer stamps yet.");return}
         var f=j.fields,gi=function(k){return +(f[k]&&f[k].integerValue||0)},at=gi("at");
-        if(at<urlU){say("Your stamps are up to date");return}
+        if(at<urlU){say("Synced just now");return}
         var np=Math.max(0,Math.min(19,gi("p"))),nf=Math.max(0,Math.min(99,gi("f"))),nx=Math.max(0,Math.min(999,gi("x"))),nk=Math.max(1,Math.min(20,gi("k")||need)),nn=(f.n&&f.n.stringValue||name).slice(0,30);
         if(np!==p0||nf!==free||nx!==num("x",0,0,999)||nk!==need||nn!==name){
           var q2=new URLSearchParams(location.search);q2.set("p",np);q2.set("f",nf);q2.set("x",nx);q2.set("k",nk);if(nn)q2.set("n",nn);q2.set("u",Date.now().toString(36));
           var ns="?"+q2.toString();try{localStorage.setItem("lastcard",ns)}catch(e){}location.replace(location.pathname+ns)}
-        else{say("Your stamps are up to date");if(window.__saveCard)window.__saveCard()}}).catch(function(){if(manual)say("No internet connection.")})}
+        else{say("Synced just now");if(window.__saveCard)window.__saveCard()}}).catch(function(){say("Offline: showing your saved stamps")})}
     live(false);
     document.addEventListener("visibilitychange",function(){if(!document.hidden)live(false)});
     setInterval(function(){if(!document.hidden)live(false)},60000);
