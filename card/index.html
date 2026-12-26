@@ -274,7 +274,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     function go(n){fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cf.projectId)+"/databases/(default)/documents/loyCards/"+encodeURIComponent(i0+"_"+t0)+"?key="+encodeURIComponent(cf.apiKey)).then(function(r){return r.ok?r.json():null}).then(function(j){
       var v=j&&j.fields&&j.fields.q&&j.fields.q.stringValue;
       if(v&&/^\?s=[^\s<>"']{1,1800}$/.test(v)){var ns=v+"&u="+Date.now().toString(36);try{localStorage.setItem("lastcard",ns)}catch(e){}location.replace(location.pathname+ns)}
-      else if(n<3)setTimeout(function(){go(n+1)},1500);else fail("Your card is not ready yet. Please try again in a minute.")}).catch(function(){if(n<3)setTimeout(function(){go(n+1)},1500);else fail("No internet connection.")})}
+      else if(n<3)setTimeout(function(){go(n+1)},1500);else back("Your card is not ready yet. Please try again in a minute.")}).catch(function(){if(n<3)setTimeout(function(){go(n+1)},1500);else back("No internet connection.")})}
+    function back(m){var lc=null;try{lc=localStorage.getItem("lastcard")}catch(e){}if(lc&&/^\?s=/.test(lc)&&lc.indexOf("i="+i0)>=0){location.replace(location.pathname+lc)}else fail(m)}
     if(!cf.apiKey||!cf.projectId){fail("This stamp card is not set up yet.");return}
     go(0)})();
   if(window.__short)return;
@@ -413,8 +414,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     }
     var cached=null;try{cached=JSON.parse(localStorage.getItem(ck)||"null")}catch(e){}
     if(cached&&cached.items)draw(cached);
-    window.__reloadOffers=function(){
-      if(!cfg.apiKey||!cfg.projectId)return;
+    var OB="https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cfg.projectId)+"/databases/(default)/documents/shopOffers/";
+    function full(){
       fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cfg.projectId)+"/databases/(default)/documents/shopOffers/"+encodeURIComponent(sid)+"?key="+encodeURIComponent(cfg.apiKey)).then(function(r){return r.ok?r.json():null}).then(function(j){
         if(!j||!j.fields)return;var f=j.fields,vs=(f.items&&f.items.arrayValue&&f.items.arrayValue.values)||[];
         var d={at:f.at&&+f.at.integerValue||0,items:vs.map(function(v){var m=(v.mapValue&&v.mapValue.fields)||{},x=function(k){return m[k]&&m[k].stringValue||""};
@@ -423,7 +424,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         if(cached&&cached.at===d.at&&data)return;
         try{localStorage.setItem(ck,JSON.stringify(d))}catch(e){}
         
-        cached=d;draw(d)}).catch(function(){})};
+        cached=d;draw(d)}).catch(function(){})}
+    window.__reloadOffers=function(){
+      if(!cfg.apiKey||!cfg.projectId)return;
+      /* tiny "version" record first (a few bytes); the big one with pictures is only downloaded when it changed */
+      fetch(OB+encodeURIComponent(sid)+"v?key="+encodeURIComponent(cfg.apiKey)).then(function(r){return r.ok?r.json():null}).then(function(v){
+        var vat=v&&v.fields&&v.fields.at?+v.fields.at.integerValue:0;
+        if(vat&&cached&&cached.at===vat&&data)return;full()}).catch(function(){full()})};
     window.__reloadOffers();
   })();
   /* app shell: tabs, shop logo, sign-in gate */
@@ -465,17 +472,20 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         a.onclick=function(e){try{localStorage.setItem("lastcard",c.q)}catch(x){}};box.appendChild(a)})}
     function load(){
       return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{headers:{Authorization:"Bearer "+t}})}).then(function(r){return r.ok?r.json():null}).then(function(j){
-        try{cardsMap=JSON.parse((j&&j.fields&&j.fields.cards&&j.fields.cards.stringValue)||"{}")||{}}catch(e){cardsMap={}}})}
+        try{cardsMap=JSON.parse((j&&j.fields&&j.fields.cards&&j.fields.cards.stringValue)||"{}")||{}}catch(e){cardsMap={}}loadedJ=JSON.stringify(cardsMap)})}
+    function strip(q){return String(q||"").replace(/([?&])u=[^&]*&?/,"$1").replace(/[?&]$/,"")}
+    var loadedJ="";
     function save(){
-      var q=location.search;if(q&&q.length>1&&/[?&]s=/.test(q)){var k=keyOf(q);if(k)cardsMap[k]={q:q,at:Date.now()}}
+      var q=location.search;if(q&&q.length>1&&/[?&]s=/.test(q)){var k=keyOf(q);if(k){var o0=cardsMap[k];if(!o0||strip(o0.q)!==strip(q))cardsMap[k]={q:q,at:Date.now()}}}
       var ks=Object.keys(cardsMap).sort(function(a,b){return(cardsMap[b].at||0)-(cardsMap[a].at||0)}).slice(0,20),m={};ks.forEach(function(k){m[k]=cardsMap[k]});cardsMap=m;
-      return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{cards:{stringValue:JSON.stringify(m)},at:{integerValue:String(Date.now())}}})})}).then(function(r){return r.ok})}
+      if(JSON.stringify(m)===loadedJ){window.__saveSt=200;return Promise.resolve(true)}
+      return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{cards:{stringValue:JSON.stringify(m)},at:{integerValue:String(Date.now())}}})})}).then(function(r){window.__saveSt=r.status;if(r.ok)loadedJ=JSON.stringify(m);return r.ok})}
     function afterIn(u){
       user=u;try{localStorage.setItem("gsigned","1");localStorage.setItem("lastsync",String(Date.now()))}catch(e){}var gt=$("gate");if(gt)gt.hidden=true;
       return load().then(function(){
         var has=location.search.length>1&&/[?&]s=/.test(location.search);
         if(!has){var ks=Object.keys(cardsMap).sort(function(a,b){return(cardsMap[b].at||0)-(cardsMap[a].at||0)});if(ks.length&&!localStorage.getItem("lastcard")){location.replace(location.pathname+cardsMap[ks[0]].q);return}}
-        return save().then(function(ok){draw();say(ok?"Saved to your account.":"Could not save right now. It will try again next time.")})}).catch(function(){draw()})}
+        return save().then(function(ok){draw();say(ok?"Saved to your account.":window.__saveSt===403?"Could not save: the shop must publish its latest Firebase rules (custCards).":"Could not save right now. It will try again next time.")})}).catch(function(){draw()})}
     window.__saveCard=function(){if(user)save().catch(function(){})};
     window.__gsignIn=$("gsign").onclick=function(){
       if(user){return}
@@ -505,11 +515,12 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     var tok=g("t","").replace(/[^a-z0-9]/gi,"").slice(0,16),sid=g("i","").replace(/[^a-z0-9]/gi,"").slice(0,24),cfg=window.CARD_CFG||{},urlU=parseInt(g("u","0"),36)||0,lm=$("livemsg");
     function say(t){lm.textContent=t}
     function live(manual){
+      if(!manual&&Date.now()-(window.__lastLive||0)<60000)return;window.__lastLive=Date.now();
       if(window.__reloadOffers)window.__reloadOffers();
-      if(!tok||!sid){if(manual)say("Scan a new bill QR once to turn on automatic stamps.");return}
+      if(!tok||!sid){say("Scan a newer bill QR once to turn on automatic stamps");return}
       if(!cfg.apiKey||!cfg.projectId){if(manual)say("Live stamps are not set up by the shop yet.");return}
-      fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cfg.projectId)+"/databases/(default)/documents/loyCards/"+encodeURIComponent(sid+"_"+tok)+"?key="+encodeURIComponent(cfg.apiKey)).then(function(r){return r.ok?r.json():null}).then(function(j){
-        if(!j||!j.fields){if(manual)say("No newer stamps yet.");return}
+      fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cfg.projectId)+"/databases/(default)/documents/loyCards/"+encodeURIComponent(sid+"_"+tok)+"?key="+encodeURIComponent(cfg.apiKey)).then(function(r){if(r.status===403){say("Live stamps blocked: the shop must publish its latest Firebase rules");return null}if(r.status===404){say("Waiting for the shop to send your stamps");return null}return r.ok?r.json():null}).then(function(j){
+        if(!j||!j.fields){return}
         var f=j.fields,gi=function(k){return +(f[k]&&f[k].integerValue||0)},at=gi("at");
         if(at<urlU){say("Synced just now");return}
         var np=Math.max(0,Math.min(19,gi("p"))),nf=Math.max(0,Math.min(99,gi("f"))),nx=Math.max(0,Math.min(999,gi("x"))),nk=Math.max(1,Math.min(20,gi("k")||need)),nn=(f.n&&f.n.stringValue||name).slice(0,30);
@@ -519,7 +530,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         else{say("Synced just now");if(window.__saveCard)window.__saveCard()}}).catch(function(){say("Offline: showing your saved stamps")})}
     live(false);
     document.addEventListener("visibilitychange",function(){if(!document.hidden)live(false)});
-    setInterval(function(){if(!document.hidden)live(false)},60000);
+    setInterval(function(){if(!document.hidden)live(false)},300000);
     $("refbtn").onclick=function(){say("Checking...");live(true)};
     /* scan a bill QR inside the app */
     function go(t){var u;try{u=new URL(t)}catch(e){return false}
@@ -549,7 +560,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   /* save to home screen */
   (function(){
     var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-    try{var base=location.href.replace(/[^\/?#]*([?#].*)?$/,"");var mf={name:(shop||"Stamp card")+" stamp card",short_name:(shop||"Stamp card").slice(0,12),start_url:location.href,scope:base,display:"standalone",background_color:"#0e1a33",theme_color:"#0e1a33",icons:[{src:base+"icon-192.png",sizes:"192x192",type:"image/png"},{src:base+"icon-512.png",sizes:"512x512",type:"image/png"}]};
+    try{var base=location.href.replace(/[^\/?#]*([?#].*)?$/,"");var mf={name:(shop||"Stamp card")+" stamp card",short_name:(shop||"Stamp card").slice(0,12),start_url:(function(){var i=g("i","").replace(/[^a-z0-9]/gi,""),t=g("t","").replace(/[^a-z0-9]/gi,"");return i&&t?base+"?i="+i+"&t="+t:location.href})(),scope:base,display:"standalone",background_color:"#0e1a33",theme_color:"#0e1a33",icons:[{src:base+"icon-192.png",sizes:"192x192",type:"image/png"},{src:base+"icon-512.png",sizes:"512x512",type:"image/png"}]};
       document.getElementById("mf").href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}))}catch(e){}
     if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
     if(standalone)return;
