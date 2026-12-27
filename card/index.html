@@ -166,6 +166,27 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .gskip{appearance:none;background:none;border:0;color:#fff;opacity:.85;font:inherit;font-weight:600;text-decoration:underline;margin-top:6px;padding:10px;cursor:pointer}
 .mycards a{border-radius:14px}
 @media(min-width:720px){.wrap,.appbar{max-width:560px;margin-left:auto;margin-right:auto}.appbar{border-radius:0 0 16px 16px}}
+
+.sosbtn{appearance:none;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:14px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font:inherit;font-weight:800;font-size:16px;box-shadow:0 8px 22px rgba(185,28,28,.35);cursor:pointer;margin-bottom:14px}
+.sosbtn svg{width:22px;height:22px}
+.mini{position:fixed;inset:0;z-index:80;background:rgba(5,10,25,.62);display:grid;align-items:end;justify-items:center}
+.mini .sh{width:100%;max-width:520px;background:var(--panel);color:var(--ink);border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.mini h2{margin:0 0 4px;font-size:20px}
+.mini .x{float:right;appearance:none;border:0;background:var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.stars{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.stars button{appearance:none;border:0;background:none;font-size:40px;line-height:1;color:#cbd5e1;cursor:pointer;padding:2px}
+.stars button.on{color:#f5b81c}
+.sosrow{display:grid;gap:10px;margin-top:12px}
+.sosrow .btn,.sosrow a.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:#ef4444;border-color:#ef4444;color:#fff}
+.hist{display:grid;gap:8px;margin-top:8px}
+.hist .hi{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.hist .hi i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;font-style:normal;font-weight:800;color:#fff}
+.hist .hi small{display:block;color:var(--mute)}
+.hist .gift i{background:#f59e0b}.hist .done i{background:#16a34a}.hist .used i{background:#6366f1}
+.sharerow{display:flex;gap:10px;flex-wrap:wrap}.sharerow .btn{flex:1 1 140px;width:auto}
 </style>
 </head>
 <body>
@@ -175,6 +196,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="tools"><span id="livemsg" class="sync"></span></div></div>
 <main class="wrap">
  <section id="v-card">
+  <button type="button" class="sosbtn" id="sosbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.700 3.900a2 2 0 0 0-3.400 0z"/></svg>Emergency / Roadside help</button>
   <div class="card" id="cardbox" hidden>
     <h2>Your stamps</h2>
     <p class="sub" id="cnt"></p>
@@ -196,6 +218,15 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="card" id="hotbox" hidden>
     <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="#e11d48" style="vertical-align:-3px" aria-hidden="true"><path d="M12 2c1 4-3 5.500-3 9.500a3.500 3.500 0 0 0 7 0c0-1.200-.4-2-1-3 2.500 1.500 4 4 4 6.500a7 7 0 0 1-14 0C5 8.500 10 7 12 2z"/></svg> Hot offers</h2>
     <div class="hots" id="hots"></div>
+  </div>
+  <div class="card" id="sharebox">
+    <h2>Invite a friend</h2>
+    <p class="sub">Share this garage with a friend. Tell them to mention your name when they visit.</p>
+    <div class="sharerow"><button type="button" class="btn" id="sharebtn">Share with a friend</button><button type="button" class="btn ghost" id="copybtn">Copy link</button></div>
+  </div>
+  <div class="card" id="histbox" hidden>
+    <h2>Gift and redeem history</h2>
+    <div class="hist" id="histl"></div>
   </div>
   <div class="card">
     <h2>How it works</h2>
@@ -235,6 +266,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     <h2>Offer alerts</h2>
     <p class="sub">Get a notification when the shop adds a new offer.</p>
     <button type="button" class="btn" id="notibtn">Turn on offer alerts</button>
+  </div>
+  <div class="card" id="walletbox">
+    <h2>Phone wallet and shortcuts</h2>
+    <p class="sub">Save your stamp card as a picture to keep in your gallery or wallet notes, and add the app to your home screen from the box below. Official Google and Apple Wallet passes need the shop to have a paid Wallet account.</p>
+    <div class="sharerow"><button type="button" class="btn" id="cardpic">Save card as picture</button><button type="button" class="btn ghost" id="ratebtn">Rate this garage</button></div>
   </div>
   <div class="card" id="instbox" hidden>
     <div class="inst">
@@ -348,7 +384,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       btns.forEach(function(el,i){el.classList.remove("idle");if(i===b){el.classList.add("open");el.querySelector("small").textContent="Opened"}else{el.classList.add("locked");el.querySelector("small").textContent="Not this one"}});
       var pz=$("prize");pz.hidden=false;pz.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><div class="sm">You won</div><div class="big"></div><div class="sm">Show this screen at the counter to get it free.</div>';
       pz.querySelector(".big").textContent=text;
-      $("gifthint").textContent="You opened your gift. Show it at the counter.";
+      $("gifthint").textContent="You opened your gift. Show it at the counter.";if(fx&&window.__onWin)window.__onWin("gift",text);
       if(fx&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var cs=["#ff5d73","#3b82f6","#16a34a","#f5b81c","#a855f7"];for(var n=0;n<22;n++){var sp=document.createElement("i");sp.className="spark";sp.style.left="50%";sp.style.top="40%";sp.style.background=cs[n%5];sp.style.setProperty("--x",(Math.random()*240-120)+"px");sp.style.setProperty("--y",(Math.random()*-120-10)+"px");pz.appendChild(sp)}setTimeout(function(){pz.querySelectorAll(".spark").forEach(function(x){x.remove()})},1400)}
     }
     if(opened!==null&&opened!==""&&opened!==undefined)show(parseInt(opened,10)||0,false);
@@ -433,6 +469,79 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         if(vat&&cached&&cached.at===vat&&data)return;full()}).catch(function(){full()})};
     window.__reloadOffers();
   })();
+  /* extras: roadside help, reviews, sharing, history, card picture */
+  (function(){
+    var sid=g("i","").replace(/[^a-z0-9]/gi,""),hk=sid||("s_"+(shop||"x")),HK="hist:"+hk,W={},sh=shop||"the garage";
+    g("w","").split("|").forEach(function(it){var i=it.indexOf(":");if(i>0)W[it.slice(0,i)]=it.slice(i+1)});
+    var sos=(W.sos||"").replace(/\D/g,"").slice(0,15),rv=String(W.rv||"").replace(/[^\w.\-\/@%=?&+~]/g,"").slice(0,160),wn=wa||sos;
+    function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+    function hist(){try{var h=JSON.parse(ls(HK)||"[]");return Array.isArray(h)?h:[]}catch(e){return[]}}
+    window.__hist={get:hist,set:function(h){lset(HK,JSON.stringify(h.slice(-40)))}};
+    function when(t){return new Date(t).toLocaleString([], {day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+    function renderHist(){var h=hist().slice().sort(function(a,b){return b.at-a.at}).slice(0,20),box=$("histl");box.innerHTML="";$("histbox").hidden=!h.length;
+      h.forEach(function(x){var d=el("div","hi "+x.k),ic=el("i",null,x.k==="gift"?"G":x.k==="done"?"5":"U"),w=el("div");
+        w.appendChild(el("b",null,x.k==="gift"?"Gift opened"+(x.g?": "+x.g:""):x.k==="done"?"Card completed, free gift unlocked":"Free service used"+(x.g?": "+x.g:"")));w.appendChild(el("small",null,when(x.at)));d.appendChild(ic);d.appendChild(w);box.appendChild(d)})}
+    window.__renderHist=renderHist;
+    function add(k,gname){var h=hist(),at=Date.now();if(h.some(function(x){return x.k===k&&Math.abs(x.at-at)<3000}))return;h.push({k:k,g:gname||"",at:at});window.__hist.set(h);renderHist();if(window.__saveCard)window.__saveCard()}
+    /* win moments */
+    var LF="lastf:"+hk,lf=ls(LF),usedNow=false;
+    if(lf!==null){lf=+lf;if(free>lf)add("done","");else if(free<lf){add("used",ls("lastgift:"+hk)||"");usedNow=true}}else if(free>0)add("done","");
+    lset(LF,String(free));renderHist();
+    /* sharing */
+    function shareUrl(){var base=location.origin+location.pathname;if(sid)return base+"?i="+sid+"&t=0";var q=new URLSearchParams(location.search);["n","p","f","x","t","u"].forEach(function(k){q.delete(k)});return base+"?"+q.toString()}
+    function shareTxt(){return "I collect stamps and win free services at "+sh+(name?". Mention "+name+" when you visit":"")+". Join here: "}
+    function share(){var url=shareUrl();if(navigator.share){navigator.share({title:sh,text:shareTxt(),url:url}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(shareTxt()+url),"_blank")}}
+    $("sharebtn").onclick=share;
+    $("copybtn").onclick=function(){var u=shareUrl(),b=$("copybtn");function ok(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link"},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){window.prompt("Copy this link",u)});else window.prompt("Copy this link",u)};
+    /* sheets */
+    function mini(){var o=el("div","mini"),b=el("div","sh"),x=el("button","x","x");x.type="button";x.setAttribute("aria-label","Close");function close(){o.remove();document.body.style.overflow=""}x.onclick=close;o.onclick=function(e){if(e.target===o)close()};b.appendChild(x);o.appendChild(b);document.body.appendChild(o);document.body.style.overflow="hidden";return{b:b,close:close}}
+    /* reviews: asked right after a win */
+    function openRate(kind,text){
+      var m=mini(),b=m.b;b.appendChild(el("h2",null,kind==="gift"?"Congratulations!":kind==="used"?"Hope you enjoyed it!":"How was your visit?"));
+      b.appendChild(el("p","sub",kind==="gift"?"You won: "+text+". How do you like "+sh+"?":"Tap a star to rate "+sh+"."));
+      var st=el("div","stars"),body=el("div");b.appendChild(st);b.appendChild(body);
+      function done(n){lset("rated:"+hk,String(Date.now()));body.innerHTML="";
+        if(n>=4){body.appendChild(el("p","sub","Thank you! Would you share the love?"));var r=el("div","sosrow");
+          if(rv){var a=el("a","btn","Rate us on Google");a.href="https://"+rv.replace(/^https?:\/\//,"");a.target="_blank";a.rel="noopener noreferrer";r.appendChild(a)}
+          var sb=el("button","btn ghost","Invite a friend");sb.type="button";sb.onclick=share;r.appendChild(sb);body.appendChild(r)}
+        else{body.appendChild(el("p","sub","Sorry about that. Tell us what we can do better."));var r2=el("div","sosrow");
+          if(wn){var a2=el("a","btn","Send feedback on WhatsApp");a2.href="https://wa.me/"+wn+"?text="+encodeURIComponent("Feedback for "+sh+" ("+n+" of 5 stars)"+(name?" from "+name:"")+": ");a2.target="_blank";a2.rel="noopener noreferrer";r2.appendChild(a2)}body.appendChild(r2)}}
+      for(var i=1;i<=5;i++)(function(i){var bt=el("button",null,"\u2605");bt.type="button";bt.setAttribute("aria-label",i+" stars");bt.onclick=function(){st.querySelectorAll("button").forEach(function(x,j){x.classList.toggle("on",j<i)});done(i)};st.appendChild(bt)})(i);
+      var later=el("button","gskip","Maybe later");later.type="button";later.style.color="var(--mute)";later.onclick=function(){lset("ratesk:"+hk,String(Date.now()));m.close()};b.appendChild(later)}
+    function canAsk(){var r=+ls("rated:"+hk)||0,k=+ls("ratesk:"+hk)||0;return Date.now()-r>30*864e5&&Date.now()-k>3*864e5}
+    window.__onWin=function(kind,text){if(kind==="gift"){add("gift",text);lset("lastgift:"+hk,text)}if(canAsk())setTimeout(function(){openRate(kind,text)},1600)};
+    if(usedNow&&canAsk())setTimeout(function(){openRate("used","")},1500);
+    $("ratebtn").onclick=function(){openRate("manual","")};
+    /* roadside / emergency */
+    if(wn){var sb=$("sosbtn");sb.hidden=false;sb.onclick=function(){
+      var m=mini(),b=m.b,kind="Breakdown";b.appendChild(el("h2",null,"Roadside help"));b.appendChild(el("p","sub","Tell "+sh+" what happened and send your location. Call us if it is urgent."));
+      var cn=sos||wn,tel=el("a","btn","Call "+sh);tel.href="tel:"+(cn.charAt(0)==="0"?cn:"+"+cn);b.appendChild(tel);tel.style.cssText="display:block;text-align:center;text-decoration:none;margin-top:6px;background:#ef4444;border-color:#ef4444;color:#fff";
+      var ch=el("div","chips");["Breakdown","Flat tyre","Battery dead","Accident","Out of fuel","Other"].forEach(function(k,i){var c=el("button",null,k);c.type="button";c.setAttribute("aria-pressed",i===0);c.onclick=function(){kind=k;ch.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===c)})};ch.appendChild(c)});b.appendChild(ch);
+      var row=el("div","sosrow"),send=el("button","btn","Send my location on WhatsApp"),msg=el("p","sub");send.type="button";
+      function open(txt){window.open("https://wa.me/"+wn+"?text="+encodeURIComponent(txt),"_blank")}
+      send.onclick=function(){var base="SOS! I need roadside help ("+kind+")."+(name?" Name: "+name+".":"");
+        if(!navigator.geolocation){open(base+" I could not get my location, please call me.");return}
+        msg.textContent="Finding your location...";
+        navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);msg.textContent="Opening WhatsApp. Tip: in the chat tap + then Location then Share live location so we can follow you.";open(base+" My location: https://maps.google.com/?q="+la+","+lo+" (accuracy about "+Math.round(p.coords.accuracy||0)+" m)")},function(){msg.textContent="Location is blocked. Allow location for this page, or just send the message and tell us where you are.";open(base+" Please call me, my location is not shared.")},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
+      row.appendChild(send);b.appendChild(row);b.appendChild(msg)}}
+    /* wallet: the card as a picture */
+    $("cardpic").onclick=function(){
+      var W2=900,H2=560,c=document.createElement("canvas");c.width=W2;c.height=H2;var x=c.getContext("2d");
+      var gr=x.createLinearGradient(0,0,W2,H2);gr.addColorStop(0,"#0e1a33");gr.addColorStop(1,"#2563eb");x.fillStyle=gr;
+      x.beginPath();if(x.roundRect)x.roundRect(0,0,W2,H2,44);else x.rect(0,0,W2,H2);x.fill();
+      x.fillStyle="rgba(255,255,255,.75)";x.font="600 26px system-ui,sans-serif";x.fillText(String(sh).toUpperCase(),48,80);
+      x.fillStyle="#fff";x.font="800 54px system-ui,sans-serif";x.fillText("Stamp card",48,150);
+      x.font="600 34px system-ui,sans-serif";x.fillText(name||"",48,205);
+      var n=need,r=Math.min(40,(W2-96-(n-1)*14)/(2*n)),cx0=48+r;
+      for(var i=0;i<n;i++){var cx=cx0+i*(2*r+14),cy=300,on=free>0||i<prog;x.beginPath();x.arc(cx,cy,r,0,6.2832);if(on){x.fillStyle="#fbbf24";x.fill()}else{x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=4;x.setLineDash([8,8]);x.stroke();x.setLineDash([])}
+        x.fillStyle=on?"#14203a":"rgba(255,255,255,.8)";x.font="800 "+Math.round(r*.8)+"px system-ui,sans-serif";x.textAlign="center";x.fillText(on?"\u2605":String(i+1),cx,cy+r*.28);x.textAlign="left"}
+      x.fillStyle="#fff";x.font="700 38px system-ui,sans-serif";x.fillText(free>0?"Free gift ready!":(free===0?prog+" of "+need+" stamps":""),48,420);
+      x.fillStyle="rgba(255,255,255,.75)";x.font="500 24px system-ui,sans-serif";x.fillText("Show this card at the counter",48,500);x.textAlign="right";x.fillText(new Date().toLocaleDateString(),W2-48,500);
+      c.toBlob(function(bl){if(!bl)return;var f=null;try{f=new File([bl],"stamp-card.png",{type:"image/png"})}catch(e){}
+        if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:sh+" stamp card"}).catch(function(){})}
+        else{var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="stamp-card.png";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}})};
+  })();
   /* app shell: tabs, shop logo, sign-in gate */
   (function(){
     var sh=shop||"Stamp card",ini=(sh.trim().charAt(0)||"S").toUpperCase();
@@ -472,11 +581,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         a.onclick=function(e){try{localStorage.setItem("lastcard",c.q)}catch(x){}};box.appendChild(a)})}
     function load(){
       return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{headers:{Authorization:"Bearer "+t}})}).then(function(r){return r.ok?r.json():null}).then(function(j){
-        try{cardsMap=JSON.parse((j&&j.fields&&j.fields.cards&&j.fields.cards.stringValue)||"{}")||{}}catch(e){cardsMap={}}loadedJ=JSON.stringify(cardsMap)})}
+        try{cardsMap=JSON.parse((j&&j.fields&&j.fields.cards&&j.fields.cards.stringValue)||"{}")||{}}catch(e){cardsMap={}}loadedJ=JSON.stringify(cardsMap);try{var kk=keyOf(location.search),eh=kk&&cardsMap[kk]&&cardsMap[kk].h;if(eh&&window.__hist){var cur=window.__hist.get(),seen={},mg=[];cur.concat(eh).forEach(function(x){var id=x.k+"|"+x.at;if(!seen[id]){seen[id]=1;mg.push(x)}});mg.sort(function(a,b){return a.at-b.at});window.__hist.set(mg);if(window.__renderHist)window.__renderHist()}}catch(e){}})}
     function strip(q){return String(q||"").replace(/([?&])u=[^&]*&?/,"$1").replace(/[?&]$/,"")}
     var loadedJ="";
     function save(){
-      var q=location.search;if(q&&q.length>1&&/[?&]s=/.test(q)){var k=keyOf(q);if(k){var o0=cardsMap[k];if(!o0||strip(o0.q)!==strip(q))cardsMap[k]={q:q,at:Date.now()}}}
+      var q=location.search;if(q&&q.length>1&&/[?&]s=/.test(q)){var k=keyOf(q);if(k){var o0=cardsMap[k];if(!o0||strip(o0.q)!==strip(q))cardsMap[k]={q:q,at:Date.now()};if(window.__hist){var hh=window.__hist.get();if(hh.length||(cardsMap[k]&&cardsMap[k].h))cardsMap[k].h=hh}}}
       var ks=Object.keys(cardsMap).sort(function(a,b){return(cardsMap[b].at||0)-(cardsMap[a].at||0)}).slice(0,20),m={};ks.forEach(function(k){m[k]=cardsMap[k]});cardsMap=m;
       if(JSON.stringify(m)===loadedJ){window.__saveSt=200;return Promise.resolve(true)}
       return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{cards:{stringValue:JSON.stringify(m)},at:{integerValue:String(Date.now())}}})})}).then(function(r){window.__saveSt=r.status;if(r.ok)loadedJ=JSON.stringify(m);return r.ok})}
