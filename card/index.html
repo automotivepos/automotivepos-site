@@ -187,6 +187,21 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hist .hi small{display:block;color:var(--mute)}
 .hist .gift i{background:#f59e0b}.hist .done i{background:#16a34a}.hist .used i{background:#6366f1}
 .sharerow{display:flex;gap:10px;flex-wrap:wrap}.sharerow .btn{flex:1 1 140px;width:auto}
+
+.tabbar button{padding:6px 12px!important}
+.duebar{display:flex;gap:10px;align-items:center;background:#fff4d6;border:1px solid #f5c542;color:#6b4a00;border-radius:14px;padding:11px 14px;font-weight:700;margin-bottom:14px;cursor:pointer}
+.duebar.bad{background:#fde2e2;border-color:#f08a8a;color:#8a1111}
+.car{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(20,30,60,.06)}
+.car .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.plt{display:inline-block;background:#f6c026;color:#111;border:2.5px solid #111;border-radius:8px;padding:3px 12px;font-weight:900;letter-spacing:.14em;font-size:16px}
+.car h3{margin:8px 0 2px;font-size:19px}.car .src{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.kv div{background:color-mix(in srgb,var(--brand) 7%,transparent);border-radius:12px;padding:9px 11px}.kv small{display:block;color:var(--mute);font-weight:700;font-size:11.5px}.kv b{font-size:15px}
+.nxt{border-radius:14px;padding:11px 13px;font-weight:800;margin-bottom:10px;background:#dcfce7;color:#14532d}.nxt.soon{background:#fff4d6;color:#6b4a00}.nxt.bad{background:#fde2e2;color:#8a1111}.nxt small{display:block;font-weight:600;opacity:.85}
+.svt{width:100%;border-collapse:collapse;font-size:14px}.svt td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}.svt td:last-child{text-align:right;font-weight:700}.svt .no{color:var(--mute);font-weight:500}
+.cform{display:grid;gap:8px}.cform label{font-size:12px;font-weight:700;color:var(--mute)}.cform input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:var(--panel);color:var(--ink)}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cform .two>div{min-width:0}.cform input{box-sizing:border-box;min-width:0}
+.tin{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -196,6 +211,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="tools"><span id="livemsg" class="sync"></span></div></div>
 <main class="wrap">
  <section id="v-card">
+  <div class="duebar" id="duebar" hidden></div>
   <button type="button" class="sosbtn" id="sosbtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.700 3.900a2 2 0 0 0-3.400 0z"/></svg>Emergency / Roadside help</button>
   <div class="card" id="cardbox" hidden>
     <h2>Your stamps</h2>
@@ -247,6 +263,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   </div>
 
  </section>
+ <section id="v-cars" hidden>
+  <div class="card"><h2>My cars</h2><p class="sub" id="carsub">Your cars, oil and filter changes and next service. Your garage keeps this record up to date after each visit.</p></div>
+  <div id="carlist"></div>
+ </section>
  <section id="v-acct" hidden>
   <div class="card" id="acctbox">
     <div id="acct_out">
@@ -287,6 +307,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <nav class="tabbar" aria-label="Sections">
   <button type="button" data-v="card" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>My card</span></button>
   <button type="button" data-v="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.600a2 2 0 0 1-2.800 0L3 13V3h10l7.600 7.600a2 2 0 0 1 0 2.800zM7.500 7.500h.01"/></svg><span>Offers</span><i class="dot" id="offdot" hidden></i></button>
+  <button type="button" data-v="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.600-5a2 2 0 0 1 1.900-1.400h7a2 2 0 0 1 1.900 1.400L19 16"/><rect x="3.500" y="16" width="17" height="3.500" rx="1.500"/><circle cx="7.500" cy="17.800" r=".6"/><circle cx="16.500" cy="17.800" r=".6"/></svg><span>My cars</span></button>
   <button type="button" data-v="acct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Account</span></button>
 </nav>
 <div class="gate" id="gate" hidden>
@@ -542,17 +563,50 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:sh+" stamp card"}).catch(function(){})}
         else{var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="stamp-card.png";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}})};
   })();
+  /* my cars: the garage's service record for each car, plus cars the customer adds */
+  (function(){
+    var sid=g("i","").replace(/[^a-z0-9]/gi,""),hk=sid||("s_"+(shop||"x")),SK="shopcars:"+hk,MK="mycars:"+hk,editing=null;
+    function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+    function arr(k){try{var a=JSON.parse(ls(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+    function pk(x){return String(x||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+    function fmt(d){if(!d)return"";var t=new Date(d+"T00:00:00");return isNaN(t)?"":t.toLocaleDateString([], {day:"numeric",month:"short",year:"numeric"})}
+    function km(n){return n?(+n).toLocaleString()+" km":""}
+    function days(d){var t=new Date(d+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);return isNaN(t)?null:Math.round((t-n)/864e5)}
+    window.__setCars=function(txt){try{var a=JSON.parse(txt);if(Array.isArray(a)){lset(SK,JSON.stringify(a.slice(0,6)));draw()}}catch(e){}};
+    function own(){return arr(MK)}
+    window.__mycars={raw:function(){return[]},merge:function(rem){return;var cur=own(),by={};cur.forEach(function(c){by[c.id]=c});(rem||[]).forEach(function(c){if(c&&c.id&&(!by[c.id]||(c.u||0)>(by[c.id].u||0)))by[c.id]=c});lset(MK,JSON.stringify(Object.keys(by).map(function(k){return by[k]}).slice(-8)));draw()}};
+    function status(c){var r={lv:0,msg:"",sub:""},d=c.nd?days(c.nd):null,rem=(c.nk&&c.k)?c.nk-c.k:null;
+      if(d!==null){r.msg=d<0?"Service overdue by "+(-d)+" day"+(d===-1?"":"s"):d===0?"Service due today":"Next service in "+d+" day"+(d===1?"":"s");r.lv=d<0?2:d<=14?1:0;r.sub=fmt(c.nd)}
+      if(rem!==null){var l2=rem<=0?2:rem<=500?1:0;var m2=rem<=0?"Past service km by "+km(-rem):km(rem)+" left to next service";if(d===null||l2>r.lv){r.msg=m2;r.lv=l2}r.sub=(r.sub?r.sub+" / ":"")+"at "+km(c.nk)}
+      else if(c.nk){r.sub=(r.sub?r.sub+" / ":"")+"at "+km(c.nk);if(d===null){r.msg="Next service at "+km(c.nk)}}
+      return r}
+    function row(t,v){var tr=el("tr");tr.appendChild(el("td",null,t));var td=el("td",v?null:"no",v||"No record yet");tr.appendChild(td);return tr}
+    function fl(c,k){var a=c.f&&c.f[k];return a&&a[0]?fmt(a[0])+(a[1]?" at "+km(a[1]):""):""}
+    function card(c,mine){var w=el("div","car"),top=el("div","top"),l=el("div");l.appendChild(el("span","plt",c.p||"No plate"));l.appendChild(el("h3",null,[c.n,c.y].filter(Boolean).join(" ")||"My car"));l.appendChild(el("div","src",mine?"Added by you":"From "+(shop||"your garage")));top.appendChild(l);
+      if(mine){var bx=el("div");var e=el("button","tin","Edit");e.type="button";e.onclick=function(){openForm(c)};var d=el("button","tin","Delete");d.type="button";d.style.marginLeft="6px";d.onclick=function(){if(confirm("Delete this car?")){var a=own().map(function(x){if(x.id===c.id){x.x=1;x.u=Date.now()}return x});lset(MK,JSON.stringify(a));draw();if(window.__saveCard)window.__saveCard()}};bx.appendChild(e);bx.appendChild(d);top.appendChild(bx)}
+      w.appendChild(top);
+      var st=status(c);if(st.msg){var n=el("div","nxt"+(st.lv===2?" bad":st.lv===1?" soon":""),st.msg);if(st.sub)n.appendChild(el("small",null,st.sub));w.appendChild(n)}
+      var kv=el("div","kv");[["Mileage",km(c.k)],["Engine oil",c.ot],["Last visit",fmt(c.ld)]].forEach(function(p){if(p[1]){var d=el("div");d.appendChild(el("small",null,p[0]));d.appendChild(el("b",null,p[1]));kv.appendChild(d)}});if(kv.children.length)w.appendChild(kv);
+      var t=el("table","svt");t.appendChild(row("Engine oil changed",c.od?fmt(c.od)+(c.ok?" at "+km(c.ok):""):""));t.appendChild(row("Oil filter",fl(c,"o")));t.appendChild(row("Air filter",fl(c,"a")));t.appendChild(row("Fuel filter",fl(c,"f")));t.appendChild(row("Cabin filter",fl(c,"c")));w.appendChild(t);
+      if(c.lw)w.appendChild(el("p","sub","Last work: "+c.lw));return w}
+    function draw(){var box=$("carlist"),shopc=arr(SK),mine=[],keys={};shopc.forEach(function(c){keys[pk(c.p)]=1});mine=mine.filter(function(c){return !(pk(c.p)&&keys[pk(c.p)])});
+      box.innerHTML="";shopc.forEach(function(c){box.appendChild(card(c,false))});mine.forEach(function(c){box.appendChild(card(c,true))});
+      if(!shopc.length&&!mine.length){var e=el("div","card");e.appendChild(el("p","sub","No cars yet. After your next visit the garage will show your car, oil change, filters and next service here."));box.appendChild(e)}
+      var due=null;shopc.concat(mine).forEach(function(c){var s=status(c);if(s.lv>0&&(!due||s.lv>due.lv))due={lv:s.lv,msg:(c.n||c.p||"Your car")+": "+s.msg}});
+      var db=$("duebar");if(due){db.hidden=false;db.className="duebar"+(due.lv===2?" bad":"");db.textContent="\u26A0 "+due.msg;db.onclick=function(){window.__tab("cars")}}else db.hidden=true}
+    draw();
+  })();
   /* app shell: tabs, shop logo, sign-in gate */
   (function(){
     var sh=shop||"Stamp card",ini=(sh.trim().charAt(0)||"S").toUpperCase();
     $("logo").textContent=ini;$("gate_logo").textContent=ini;$("shopbar").textContent=sh;$("gate_shop").textContent=sh;document.title=sh+" stamp card";
-    var V={card:"v-card",offers:"v-offers",acct:"v-acct"};
+    var V={card:"v-card",offers:"v-offers",cars:"v-cars",acct:"v-acct"};
     window.__tab=function(v){if(!V[v])v="card";Object.keys(V).forEach(function(k){$(V[k]).hidden=k!==v});
       document.querySelectorAll(".tabbar button").forEach(function(b){if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
       if(v==="offers")$("offdot").hidden=true;try{localStorage.setItem("lasttab",v)}catch(e){}window.scrollTo(0,0)};
     document.querySelectorAll(".tabbar button").forEach(function(b){b.onclick=function(){window.__tab(b.dataset.v)}});
     $("avbtn").onclick=function(){window.__tab("acct")};
-    var lt="card";try{lt=localStorage.getItem("lasttab")||"card"}catch(e){}window.__tab(lt==="offers"||lt==="acct"?lt:"card");
+    var lt="card";try{lt=localStorage.getItem("lasttab")||"card"}catch(e){}window.__tab(lt==="offers"||lt==="acct"||lt==="cars"?lt:"card");
     /* sign-in first, like the shop's own software: shown until the customer signs in (or says not now, for 3 days) */
     var cfg=window.CARD_CFG||{},signed=false,skip=0;try{signed=localStorage.getItem("gsigned")==="1";skip=+localStorage.getItem("gskip")||0}catch(e){}
     if(cfg.apiKey&&cfg.projectId&&!signed&&Date.now()-skip>3*864e5&&!window.__short)$("gate").hidden=false;
@@ -581,11 +635,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         a.onclick=function(e){try{localStorage.setItem("lastcard",c.q)}catch(x){}};box.appendChild(a)})}
     function load(){
       return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{headers:{Authorization:"Bearer "+t}})}).then(function(r){return r.ok?r.json():null}).then(function(j){
-        try{cardsMap=JSON.parse((j&&j.fields&&j.fields.cards&&j.fields.cards.stringValue)||"{}")||{}}catch(e){cardsMap={}}loadedJ=JSON.stringify(cardsMap);try{var kk=keyOf(location.search),eh=kk&&cardsMap[kk]&&cardsMap[kk].h;if(eh&&window.__hist){var cur=window.__hist.get(),seen={},mg=[];cur.concat(eh).forEach(function(x){var id=x.k+"|"+x.at;if(!seen[id]){seen[id]=1;mg.push(x)}});mg.sort(function(a,b){return a.at-b.at});window.__hist.set(mg);if(window.__renderHist)window.__renderHist()}}catch(e){}})}
+        try{cardsMap=JSON.parse((j&&j.fields&&j.fields.cards&&j.fields.cards.stringValue)||"{}")||{}}catch(e){cardsMap={}}loadedJ=JSON.stringify(cardsMap);try{var kk=keyOf(location.search),eh=kk&&cardsMap[kk]&&cardsMap[kk].h;if(eh&&window.__hist){var cur=window.__hist.get(),seen={},mg=[];cur.concat(eh).forEach(function(x){var id=x.k+"|"+x.at;if(!seen[id]){seen[id]=1;mg.push(x)}});mg.sort(function(a,b){return a.at-b.at});window.__hist.set(mg);if(window.__renderHist)window.__renderHist()}var em=kk&&cardsMap[kk]&&cardsMap[kk].mc;if(em&&window.__mycars)window.__mycars.merge(em)}catch(e){}})}
     function strip(q){return String(q||"").replace(/([?&])u=[^&]*&?/,"$1").replace(/[?&]$/,"")}
     var loadedJ="";
     function save(){
-      var q=location.search;if(q&&q.length>1&&/[?&]s=/.test(q)){var k=keyOf(q);if(k){var o0=cardsMap[k];if(!o0||strip(o0.q)!==strip(q))cardsMap[k]={q:q,at:Date.now()};if(window.__hist){var hh=window.__hist.get();if(hh.length||(cardsMap[k]&&cardsMap[k].h))cardsMap[k].h=hh}}}
+      var q=location.search;if(q&&q.length>1&&/[?&]s=/.test(q)){var k=keyOf(q);if(k){var o0=cardsMap[k];if(!o0||strip(o0.q)!==strip(q))cardsMap[k]={q:q,at:Date.now()};if(window.__mycars){var mcc=window.__mycars.raw();if(mcc.length||(cardsMap[k]&&cardsMap[k].mc))cardsMap[k].mc=mcc}if(window.__hist){var hh=window.__hist.get();if(hh.length||(cardsMap[k]&&cardsMap[k].h))cardsMap[k].h=hh}}}
       var ks=Object.keys(cardsMap).sort(function(a,b){return(cardsMap[b].at||0)-(cardsMap[a].at||0)}).slice(0,20),m={};ks.forEach(function(k){m[k]=cardsMap[k]});cardsMap=m;
       if(JSON.stringify(m)===loadedJ){window.__saveSt=200;return Promise.resolve(true)}
       return tok().then(function(t){return fetch(FS+encodeURIComponent(user.uid)+"?key="+encodeURIComponent(cfg.apiKey),{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{cards:{stringValue:JSON.stringify(m)},at:{integerValue:String(Date.now())}}})})}).then(function(r){window.__saveSt=r.status;if(r.ok)loadedJ=JSON.stringify(m);return r.ok})}
@@ -630,7 +684,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       if(!cfg.apiKey||!cfg.projectId){if(manual)say("Live stamps are not set up by the shop yet.");return}
       fetch("https://firestore.googleapis.com/v1/projects/"+encodeURIComponent(cfg.projectId)+"/databases/(default)/documents/loyCards/"+encodeURIComponent(sid+"_"+tok)+"?key="+encodeURIComponent(cfg.apiKey)).then(function(r){if(r.status===403){say("Live stamps blocked: the shop must publish its latest Firebase rules");return null}if(r.status===404){say("Waiting for the shop to send your stamps");return null}return r.ok?r.json():null}).then(function(j){
         if(!j||!j.fields){return}
-        var f=j.fields,gi=function(k){return +(f[k]&&f[k].integerValue||0)},at=gi("at");
+        var f=j.fields,gi=function(k){return +(f[k]&&f[k].integerValue||0)},at=gi("at");if(window.__setCars&&f.cars)window.__setCars(f.cars.stringValue||"[]");
         if(at<urlU){say("Synced just now");return}
         var np=Math.max(0,Math.min(19,gi("p"))),nf=Math.max(0,Math.min(99,gi("f"))),nx=Math.max(0,Math.min(999,gi("x"))),nk=Math.max(1,Math.min(20,gi("k")||need)),nn=(f.n&&f.n.stringValue||name).slice(0,30);
         if(np!==p0||nf!==free||nx!==num("x",0,0,999)||nk!==need||nn!==name){
