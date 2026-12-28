@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0c111b">
+<meta name="theme-color" content="#0c111b" id="tcm">
+<script>(function(){var m="auto";try{m=localStorage.getItem("cardtheme")||"auto"}catch(e){}var d=m==="dark"||(m!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")})()</script>
 <title>Your stamp card</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -195,6 +196,17 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .car .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .plt{display:inline-block;background:#f6c026;color:#111;border:2.5px solid #111;border-radius:8px;padding:3px 12px;font-weight:900;letter-spacing:.14em;font-size:16px}
 .car h3{margin:8px 0 2px;font-size:19px}.car .src{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.nx{border-radius:18px;padding:14px;margin-bottom:12px;color:#fff;background:linear-gradient(145deg,#0f9d58,#0b6e3d);box-shadow:0 5px 0 #084d2b,0 14px 22px -8px rgba(8,77,43,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.nx.soon{background:linear-gradient(145deg,#f5a623,#c27300);box-shadow:0 5px 0 #7a4800,0 14px 22px -8px rgba(122,72,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.nx.bad{background:linear-gradient(145deg,#ef4444,#a31212);box-shadow:0 5px 0 #6b0b0b,0 14px 22px -8px rgba(107,11,11,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.nxh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:10px}
+.nxh em{font-style:normal;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:.05em}
+.nxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.nxc{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px;box-shadow:inset 0 2px 5px rgba(0,0,0,.15)}
+.nxc i{font-style:normal;font-size:20px;display:block;line-height:1.1;margin-bottom:2px}.nxc small{display:block;font-weight:700;opacity:.85;font-size:11.5px}.nxc b{display:block;font-size:17px;line-height:1.25;margin:2px 0 6px}
+.nxc .pill{display:inline-block;background:#fff;color:#14203a;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px}
+.pbar2{height:9px;border-radius:99px;background:rgba(0,0,0,.28);margin-top:12px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}.pbar2 i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fff,#ffe08a)}
+.pbs{display:block;margin-top:6px;opacity:.9;font-weight:600;font-size:12px}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .kv div{background:color-mix(in srgb,var(--brand) 7%,transparent);border-radius:12px;padding:9px 11px}.kv small{display:block;color:var(--mute);font-weight:700;font-size:11.5px}.kv b{font-size:15px}
 .nxt{border-radius:14px;padding:11px 13px;font-weight:800;margin-bottom:10px;background:#dcfce7;color:#14532d}.nxt.soon{background:#fff4d6;color:#6b4a00}.nxt.bad{background:#fde2e2;color:#8a1111}.nxt small{display:block;font-weight:600;opacity:.85}
@@ -202,11 +214,44 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cform{display:grid;gap:8px}.cform label{font-size:12px;font-weight:700;color:var(--mute)}.cform input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:var(--panel);color:var(--ink)}
 .cform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cform .two>div{min-width:0}.cform input{box-sizing:border-box;min-width:0}
 .tin{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+
+:root[data-theme="light"]{color-scheme:light;--bg:#eef1f8;--panel:#fff;--ink:#111b2e;--mute:#64708a;--line:#e2e7ef;--brand:#2456d6;--btn:#fff;--sh:rgba(20,40,110,.28)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#080d19;--panel:#131b2f;--ink:#eef2fa;--mute:#9aa6bd;--line:#26334f;--brand:#7aa2ff;--btn:#07102b;--sh:rgba(0,0,0,.6)}
+body{background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 60%),radial-gradient(800px 500px at -10% 40%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 60%),var(--bg);background-attachment:fixed;transition:background .3s,color .3s}
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#0b1530 0,#1a3a9c 55%,#3b6cf0 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:230px;height:230px;right:-70px;top:-80px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,.04) 62%)}
+.hero:after{width:150px;height:150px;left:-50px;bottom:-40px;background:radial-gradient(circle at 35% 30%,rgba(255,224,138,.5),rgba(245,184,28,.05) 65%)}
+.hero h1{text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.card{border-color:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 4px rgba(8,16,40,.08),0 18px 36px -12px var(--sh);transition:transform .25s,box-shadow .25s}
+:root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.3),0 18px 36px -12px var(--sh)}
+.card:active{transform:translateY(1px)}
+#v-card{perspective:900px}
+#cardbox{transform-style:preserve-3d;will-change:transform;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,var(--brand)),var(--panel))}
+.st{border-style:solid;border-color:transparent;background:color-mix(in srgb,var(--ink) 6%,var(--panel));box-shadow:inset 0 3px 6px rgba(0,0,0,.22),inset 0 -2px 0 rgba(255,255,255,.1)}
+.st.on{background:radial-gradient(circle at 32% 26%,#fff3c4 0,#ffd85a 28%,#f5b81c 62%,#c98a00 100%);border:2px solid #fff3b0;box-shadow:0 5px 0 #a8730a,0 10px 16px rgba(160,100,0,.45),inset 0 -3px 5px rgba(150,90,0,.4),inset 0 3px 4px rgba(255,255,255,.7)}
+.btn{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 82%,#fff),var(--brand));color:var(--btn);box-shadow:0 4px 0 color-mix(in srgb,var(--brand) 58%,#000),0 10px 16px -6px var(--sh);transition:transform .08s,box-shadow .08s}
+:root[data-theme="light"] .btn{color:#fff}:root[data-theme] .btn.ghost{color:var(--brand);background:none;box-shadow:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--brand) 58%,#000)}
+.btn.ghost{background:none;color:var(--brand);box-shadow:none}
+.tabbar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:24px;border:1px solid var(--line);box-shadow:0 18px 40px -8px var(--sh),inset 0 1px 0 rgba(255,255,255,.35);max-width:540px;margin:0 auto}
+.tabbar button[aria-current="page"]{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 22%,transparent),color-mix(in srgb,var(--brand) 9%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 8px -2px var(--sh)}
+.tabbar button[aria-current="page"] svg{transform:translateY(-2px) scale(1.1);filter:drop-shadow(0 4px 3px var(--sh))}
+.tabbar svg{transition:transform .2s}
+main.wrap{padding-bottom:110px}
+.car{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(8,16,40,.08),0 18px 34px -12px var(--sh)}
+.plt{box-shadow:0 3px 0 #9b7400,0 6px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.kv div{box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.nxt{box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.ib{box-shadow:0 3px 0 var(--line),0 6px 10px -4px var(--sh)}.ib:active{transform:translateY(2px);box-shadow:none}
+.sosbtn{box-shadow:0 5px 0 #7f1212,0 14px 24px -6px rgba(185,28,28,.55)}.sosbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #7f1212}
+.mini .sh{background:var(--panel)}
+@media (prefers-reduced-motion:reduce){#cardbox{transform:none!important}.card{transition:none}}
 </style>
 </head>
 <body>
 <header class="appbar"><div class="brand"><span class="logo" id="logo">S</span><b id="shopbar">Stamp card</b></div>
-  <div class="abtns"><button type="button" class="ib" id="scanbtn" aria-label="Scan QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button type="button" class="ib" id="refbtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button><button type="button" class="ib av" id="avbtn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div></header>
+  <div class="abtns"><button type="button" class="ib" id="themebtn" aria-label="Switch dark / light mode"><svg id="th_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg><svg id="th_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><button type="button" class="ib" id="scanbtn" aria-label="Scan QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></button><button type="button" class="ib" id="refbtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button><button type="button" class="ib av" id="avbtn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div></header>
 <div class="hero"><div class="shop" id="shop">Stamp card</div><h1 id="hi">Welcome</h1><p id="hp"></p>
   <div class="tools"><span id="livemsg" class="sync"></span></div></div>
 <main class="wrap">
@@ -582,12 +627,27 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       return r}
     function row(t,v){var tr=el("tr");tr.appendChild(el("td",null,t));var td=el("td",v?null:"no",v||"No record yet");tr.appendChild(td);return tr}
     function fl(c,k){var a=c.f&&c.f[k];return a&&a[0]?fmt(a[0])+(a[1]?" at "+km(a[1]):""):""}
+    function nextBox(c){
+      var dd=c.nd?days(c.nd):null,rk=(c.nk&&c.k)?c.nk-c.k:null,ro=(c.on&&c.k)?c.on-c.k:null,lv=0;
+      if(dd!==null)lv=Math.max(lv,dd<0?2:dd<=14?1:0);if(rk!==null)lv=Math.max(lv,rk<=0?2:rk<=500?1:0);if(ro!==null)lv=Math.max(lv,ro<=0?2:ro<=500?1:0);
+      var b=el("div","nx"+(lv===2?" bad":lv===1?" soon":""));
+      var hd=el("div","nxh");hd.appendChild(el("span",null,"Your next service"));hd.appendChild(el("em",null,lv===2?"Overdue":lv===1?"Due soon":"On track"));b.appendChild(hd);
+      var g=el("div","nxg");
+      function cell(ic,lab,main,pill){var d=el("div","nxc");d.appendChild(el("i",null,ic));d.appendChild(el("small",null,lab));d.appendChild(el("b",null,main));if(pill)d.appendChild(el("span","pill",pill));g.appendChild(d)}
+      if(c.nd)cell("\uD83D\uDCC5","Service date",fmt(c.nd),dd<0?(-dd)+" day"+(dd===-1?"":"s")+" overdue":dd===0?"Today":"in "+dd+" day"+(dd===1?"":"s"));
+      if(c.nk)cell("\uD83D\uDEE3","Service at",km(c.nk),rk===null?"":rk<=0?km(-rk)+" over":km(rk)+" left");
+      if(c.on)cell("\uD83D\uDEE2","Next oil change",km(c.on),ro===null?"":ro<=0?"Due now":km(ro)+" left");
+      if(!g.children.length){b.appendChild(el("p","sub","Your garage will set your next service here after your visit."));return b}
+      b.appendChild(g);
+      if(c.nd&&c.ld){var t0=new Date(c.ld+"T00:00:00").getTime(),t1=new Date(c.nd+"T00:00:00").getTime(),pc=t1>t0?Math.max(0,Math.min(100,(Date.now()-t0)/(t1-t0)*100)):100;
+        var pb=el("div","pbar2"),fi=el("i");fi.style.width=pc.toFixed(0)+"%";pb.appendChild(fi);b.appendChild(pb);b.appendChild(el("small","pbs","Since last visit: "+fmt(c.ld)+"  \u2192  due "+fmt(c.nd)))}
+      return b}
     function card(c,mine){var w=el("div","car"),top=el("div","top"),l=el("div");l.appendChild(el("span","plt",c.p||"No plate"));l.appendChild(el("h3",null,[c.n,c.y].filter(Boolean).join(" ")||"My car"));l.appendChild(el("div","src",mine?"Added by you":"From "+(shop||"your garage")));top.appendChild(l);
       if(mine){var bx=el("div");var e=el("button","tin","Edit");e.type="button";e.onclick=function(){openForm(c)};var d=el("button","tin","Delete");d.type="button";d.style.marginLeft="6px";d.onclick=function(){if(confirm("Delete this car?")){var a=own().map(function(x){if(x.id===c.id){x.x=1;x.u=Date.now()}return x});lset(MK,JSON.stringify(a));draw();if(window.__saveCard)window.__saveCard()}};bx.appendChild(e);bx.appendChild(d);top.appendChild(bx)}
       w.appendChild(top);
-      var st=status(c);if(st.msg){var n=el("div","nxt"+(st.lv===2?" bad":st.lv===1?" soon":""),st.msg);if(st.sub)n.appendChild(el("small",null,st.sub));w.appendChild(n)}
-      var kv=el("div","kv");[["Mileage",km(c.k)],["Engine oil",c.ot],["Last visit",fmt(c.ld)]].forEach(function(p){if(p[1]){var d=el("div");d.appendChild(el("small",null,p[0]));d.appendChild(el("b",null,p[1]));kv.appendChild(d)}});if(kv.children.length)w.appendChild(kv);
-      var t=el("table","svt");t.appendChild(row("Engine oil changed",c.od?fmt(c.od)+(c.ok?" at "+km(c.ok):""):""));t.appendChild(row("Oil filter",fl(c,"o")));t.appendChild(row("Air filter",fl(c,"a")));t.appendChild(row("Fuel filter",fl(c,"f")));t.appendChild(row("Cabin filter",fl(c,"c")));w.appendChild(t);
+      w.appendChild(nextBox(c));
+      var kv=el("div","kv");[["Mileage",km(c.k)],["Engine oil",c.ot],["Gear oil",c.gt],["Last visit",fmt(c.ld)]].forEach(function(p){if(p[1]){var d=el("div");d.appendChild(el("small",null,p[0]));d.appendChild(el("b",null,p[1]));kv.appendChild(d)}});if(kv.children.length)w.appendChild(kv);
+      var t=el("table","svt");t.appendChild(row("Engine oil changed",c.od?fmt(c.od)+(c.ok?" at "+km(c.ok):""):""));t.appendChild(row("Gear oil changed",c.gd?fmt(c.gd)+(c.gk?" at "+km(c.gk):""):""));if(c.gn){var gr=c.k?c.gn-c.k:null;t.appendChild(row("Next gear oil change","at "+km(c.gn)+(gr!==null?(gr<=0?" (due now)":" ("+km(gr)+" left)"):"")))}t.appendChild(row("Oil filter",fl(c,"o")));t.appendChild(row("Air filter",fl(c,"a")));t.appendChild(row("Fuel filter",fl(c,"f")));t.appendChild(row("Cabin filter",fl(c,"c")));w.appendChild(t);
       if(c.lw)w.appendChild(el("p","sub","Last work: "+c.lw));return w}
     function draw(){var box=$("carlist"),shopc=arr(SK),mine=[],keys={};shopc.forEach(function(c){keys[pk(c.p)]=1});mine=mine.filter(function(c){return !(pk(c.p)&&keys[pk(c.p)])});
       box.innerHTML="";shopc.forEach(function(c){box.appendChild(card(c,false))});mine.forEach(function(c){box.appendChild(card(c,true))});
@@ -595,6 +655,22 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       var due=null;shopc.concat(mine).forEach(function(c){var s=status(c);if(s.lv>0&&(!due||s.lv>due.lv))due={lv:s.lv,msg:(c.n||c.p||"Your car")+": "+s.msg}});
       var db=$("duebar");if(due){db.hidden=false;db.className="duebar"+(due.lv===2?" bad":"");db.textContent="\u26A0 "+due.msg;db.onclick=function(){window.__tab("cars")}}else db.hidden=true}
     draw();
+  })();
+  /* theme toggle and 3D tilt */
+  (function(){
+    var root=document.documentElement,tcm=document.getElementById("tcm");
+    function cur(){return root.getAttribute("data-theme")==="dark"?"dark":"light"}
+    function paint(){var d=cur()==="dark";$("th_moon").hidden=d;$("th_sun").hidden=!d;if(tcm)tcm.setAttribute("content",d?"#080d19":"#eef1f8")}
+    $("themebtn").onclick=function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("cardtheme",n)}catch(e){}paint()};
+    paint();
+    if(window.matchMedia){try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(e){var m=null;try{m=localStorage.getItem("cardtheme")}catch(x){}if(!m){root.setAttribute("data-theme",e.matches?"dark":"light");paint()}})}catch(e){}}
+    var box=$("cardbox");if(!box||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
+    var raf=0,tx=0,ty=0;function apply(){raf=0;box.style.transform="rotateX("+ty.toFixed(2)+"deg) rotateY("+tx.toFixed(2)+"deg)"}
+    function set(x,y){tx=Math.max(-9,Math.min(9,x));ty=Math.max(-9,Math.min(9,y));if(!raf)raf=requestAnimationFrame(apply)}
+    function pt(e){var t=e.touches?e.touches[0]:e,r=box.getBoundingClientRect();set(((t.clientX-r.left)/r.width-.5)*14,-((t.clientY-r.top)/r.height-.5)*14)}
+    box.addEventListener("pointermove",pt);box.addEventListener("touchmove",pt,{passive:true});
+    ["pointerleave","touchend"].forEach(function(n){box.addEventListener(n,function(){set(0,0)})});
+    window.addEventListener("deviceorientation",function(e){if(e.gamma==null)return;set((e.gamma||0)/5,((e.beta||45)-45)/-6)});
   })();
   /* app shell: tabs, shop logo, sign-in gate */
   (function(){
