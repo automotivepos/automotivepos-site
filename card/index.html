@@ -242,8 +242,8 @@ body{background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(-
 .card{border-color:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 4px rgba(8,16,40,.08),0 18px 36px -12px var(--sh);transition:transform .25s,box-shadow .25s}
 :root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.3),0 18px 36px -12px var(--sh)}
 .card:active{transform:translateY(1px)}
-#v-card{perspective:900px}
-#cardbox{transform-style:preserve-3d;will-change:transform;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,var(--brand)),var(--panel))}
+#v-card{perspective:none}
+#cardbox{transform-style:preserve-3d;will-change:transform;touch-action:pan-y;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,var(--brand)),var(--panel))}
 .st{border-style:solid;border-color:transparent;background:color-mix(in srgb,var(--ink) 6%,var(--panel));box-shadow:inset 0 3px 6px rgba(0,0,0,.22),inset 0 -2px 0 rgba(255,255,255,.1)}
 .st.on{background:radial-gradient(circle at 32% 26%,#fff3c4 0,#ffd85a 28%,#f5b81c 62%,#c98a00 100%);border:2px solid #fff3b0;box-shadow:0 5px 0 #a8730a,0 10px 16px rgba(160,100,0,.45),inset 0 -3px 5px rgba(150,90,0,.4),inset 0 3px 4px rgba(255,255,255,.7)}
 .btn{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 82%,#fff),var(--brand));color:var(--btn);box-shadow:0 4px 0 color-mix(in srgb,var(--brand) 58%,#000),0 10px 16px -6px var(--sh);transition:transform .08s,box-shadow .08s}
@@ -255,6 +255,18 @@ body{background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(-
 .tabbar button[aria-current="page"] svg{transform:translateY(-2px) scale(1.1);filter:drop-shadow(0 4px 3px var(--sh))}
 .tabbar svg{transition:transform .2s}
 main.wrap{padding-bottom:110px}
+main.wrap{position:relative;z-index:2}
+.hero{z-index:1}
+body{background:linear-gradient(170deg,#070b1f 0,#0d1240 45%,#2a0f4d 80%,#4a0d52 100%);background-attachment:fixed}
+:root[data-theme="light"] body{background:linear-gradient(170deg,#eef0ff 0,#e6e4ff 50%,#f8e3f6 100%);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:38px}
+body:before{left:-70px;top:-50px;width:250px;height:250px;transform:rotate(-14deg);border:10px solid #a06bff;box-shadow:0 0 22px 4px rgba(150,90,255,.8),0 0 70px 14px rgba(90,110,255,.5),inset 0 0 26px 2px rgba(150,90,255,.7);background:radial-gradient(circle at 40% 40%,rgba(120,80,255,.28),transparent 70%)}
+body:after{right:-80px;bottom:-60px;width:270px;height:270px;transform:rotate(16deg);border:10px solid #ff5fd2;box-shadow:0 0 24px 5px rgba(255,70,190,.8),0 0 80px 16px rgba(255,60,170,.45),inset 0 0 28px 2px rgba(255,70,190,.6);background:radial-gradient(circle at 60% 60%,rgba(255,70,190,.25),transparent 70%)}
+:root[data-theme="light"] body:before,:root[data-theme="light"] body:after{opacity:.35}
+.hero{background:linear-gradient(150deg,#120a3a 0,#4318a8 55%,#b23bd6 100%)}
+:root[data-theme="dark"] .card{background:rgba(19,27,47,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(160,110,255,.25)}
+:root[data-theme="dark"]{--brand:#b18cff;--line:#2d2a58}
+
 .car{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(8,16,40,.08),0 18px 34px -12px var(--sh)}
 .plt{box-shadow:0 3px 0 #9b7400,0 6px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.6)}
 .kv div{box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
@@ -702,12 +714,11 @@ main.wrap{padding-bottom:110px}
     paint();
     if(window.matchMedia){try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(e){var m=null;try{m=localStorage.getItem("cardtheme")}catch(x){}if(!m){root.setAttribute("data-theme",e.matches?"dark":"light");paint()}})}catch(e){}}
     var box=$("cardbox");if(!box||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
-    var raf=0,tx=0,ty=0;function apply(){raf=0;box.style.transform="rotateX("+ty.toFixed(2)+"deg) rotateY("+tx.toFixed(2)+"deg)"}
-    function set(x,y){tx=Math.max(-9,Math.min(9,x));ty=Math.max(-9,Math.min(9,y));if(!raf)raf=requestAnimationFrame(apply)}
-    function pt(e){var t=e.touches?e.touches[0]:e,r=box.getBoundingClientRect();set(((t.clientX-r.left)/r.width-.5)*14,-((t.clientY-r.top)/r.height-.5)*14)}
-    box.addEventListener("pointermove",pt);box.addEventListener("touchmove",pt,{passive:true});
-    ["pointerleave","touchend"].forEach(function(n){box.addEventListener(n,function(){set(0,0)})});
-    window.addEventListener("deviceorientation",function(e){if(e.gamma==null)return;set((e.gamma||0)/5,((e.beta||45)-45)/-6)});
+    var raf=0,tx=0,ty=0,cx=0,cy=0;function apply(){raf=0;cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;box.style.transform="perspective(900px) rotateX("+cy.toFixed(2)+"deg) rotateY("+cx.toFixed(2)+"deg)";if(Math.abs(tx-cx)>.02||Math.abs(ty-cy)>.02)raf=requestAnimationFrame(apply)}
+    function set(x,y){tx=Math.max(-5,Math.min(5,x));ty=Math.max(-5,Math.min(5,y));if(!raf)raf=requestAnimationFrame(apply)}
+    function pt(e){if(e.pointerType&&e.pointerType!=="mouse")return;var t=e,r=box.getBoundingClientRect();set(((t.clientX-r.left)/r.width-.5)*10,-((t.clientY-r.top)/r.height-.5)*10)}
+    box.addEventListener("pointermove",pt);
+    ["pointerleave"].forEach(function(n){box.addEventListener(n,function(){set(0,0)})});
   })();
   /* app shell: tabs, shop logo, sign-in gate */
   (function(){
@@ -827,8 +838,7 @@ main.wrap{padding-bottom:110px}
       navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false}).then(function(st){stream=st;v.srcObject=st;v.play();loop()}).catch(function(){msg.textContent="The camera is blocked. Allow the camera for this page and try again."})};
   })();
   var how=$("how");
-  [ "Get 1 stamp on every bill of "+amt+" or more.",
-    "Collect "+need+" stamps, then open a gift box to win a random free service.",
+  [ "Collect "+need+" stamps, then open a gift box to win a random free service.",
     "Give your name and phone number at the counter so your stamps are saved.",
     "Your stamps update on this card by themselves. You can also tap Scan QR to read a bill." ].forEach(function(t){var li=document.createElement("li");li.textContent=t;how.appendChild(li)});
   if(d)$("asof").textContent="Stamps shown as of your bill on "+d+".";
